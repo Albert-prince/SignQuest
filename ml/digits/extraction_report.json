@@ -1,0 +1,83 @@
+{
+  "totalImages": 700,
+  "detectedImages": 681,
+  "overallRatePct": 97.3,
+  "perClass": {
+    "0": {
+      "total": 70,
+      "detected": 51,
+      "failed": 19,
+      "rate": 72.9,
+      "failedSamples": [
+        "asl_dataset_digits/0/hand2_0_left_seg_4_cropped.jpeg",
+        "asl_dataset_digits/0/hand2_0_top_seg_1_cropped.jpeg",
+        "asl_dataset_digits/0/hand3_0_dif_seg_1_cropped.jpeg",
+        "asl_dataset_digits/0/hand3_0_dif_seg_2_cropped.jpeg",
+        "asl_dataset_digits/0/hand3_0_dif_seg_3_cropped.jpeg"
+      ]
+    },
+    "1": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "2": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "3": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "4": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "5": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "6": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "7": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "8": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    },
+    "9": {
+      "total": 70,
+      "detected": 70,
+      "failed": 0,
+      "rate": 100,
+      "failedSamples": []
+    }
+  }
+}

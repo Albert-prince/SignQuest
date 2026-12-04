@@ -1,0 +1,5 @@
+const svgText = await Deno.readTextFile('SignQuest/assets/Asl_alphabet_gallaudet.svg');
+const gHIdx = svgText.indexOf('id="g5469"');
+const endG = svgText.indexOf('</g>', gHIdx);
+console.log('Group g5469:');
+console.log(svgText.substring(gHIdx - 30, gHIdx + 600));

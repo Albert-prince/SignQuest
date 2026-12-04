@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignQuest — ASL Learning Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            navy: '#112A46',
+            'navy-light': '#1D3E63',
+            terracotta: '#E07A2E',
+            'terracotta-dark': '#B85D19',
+            mint: '#2A9D8F',
+            'mint-dark': '#1E756B',
+            gold: '#F4A261',
+            coral: '#E63946',
+            sand: '#EAE2D6'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EDE3;
+      --border-surface: #E2D9CB;
+      --text-main: #112A46;
+      --text-muted: #526375;
+    }
+    body.midnight-mode {
+      --bg-page: #0B192C;
+      --bg-surface: #132742;
+      --bg-subtle: #1A3354;
+      --border-surface: #254670;
+      --text-main: #F8FAFC;
+      --text-muted: #9FB1C6;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-surface);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-surface);
+    }
+    .text-muted {
+      color: var(--text-muted);
+    }
+    /* Fitts's Law: generous, predictable tactile targets */
+    .btn-primary {
+      min-height: 48px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-primary:active {
+      transform: translateY(2px);
+    }
+    .focus-ring:focus-visible {
+      outline: 3px solid #E07A2E;
+      outline-offset: 2px;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- 1. SIMPLIFIED TOP NAVIGATION (5 Primary Destinations + Compact Utility Menu) -->
+  <header class="sticky top-0 z-30 bg-navy text-white shadow-sm border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <button onclick="switchTab('home')" class="focus-ring flex items-center gap-2.5 text-left rounded-xl py-1">
+        <span class="w-9 h-9 rounded-xl bg-terracotta flex items-center justify-center text-white font-serif font-bold text-lg shadow-sm" aria-hidden="true">SQ</span>
+        <span class="font-serif font-bold text-xl tracking-tight text-cream">SignQuest</span>
+      </button>
+
+      <!-- Hick's Law: 5 Primary Navigation Sections Only -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white/10 p-1 rounded-2xl">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition">Home</button>
+        <button onclick="switchTab('map')" id="nav-map" class="nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition">Quest Map</button>
+        <button onclick="switchTab('practice')" id="nav-practice" class="nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition">Practice</button>
+        <button onclick="switchTab('progress')" id="nav-progress" class="nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition">My Progress</button>
+        <button onclick="switchTab('dataset')" id="nav-dataset" class="nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition">Kaggle Datasets</button>
+      </nav>
+
+      <!-- Compact Account & Utility Trigger (Progressive Disclosure for secondary controls) -->
+      <div class="relative flex items-center gap-2">
+        <button onclick="toggleAccountMenu()" id="account-menu-btn" aria-expanded="false" aria-haspopup="true" class="focus-ring flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-2xl bg-white/10 hover:bg-white/15 transition">
+          <span id="nav-avatar" class="w-8 h-8 rounded-xl bg-terracotta text-white font-bold text-sm flex items-center justify-center">A</span>
+          <span id="nav-user-name" class="text-sm font-bold hidden sm:inline">Amina</span>
+          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <!-- Secondary Features Popover (Lookup, Theme, PIN, Adult Portal) -->
+        <div id="account-menu-popover" class="hidden absolute right-0 top-14 w-64 rounded-2xl bg-white text-navy shadow-xl border border-sand p-2 z-50 space-y-1">
+          <div class="px-3 py-2 border-b border-slate-100">
+            <div id="menu-user-title" class="text-sm font-bold">Amina</div>
+            <div id="menu-user-sub" class="text-xs text-slate-500">Student Learner</div>
+          </div>
+          <button onclick="closeAccountMenu(); openQuickLookup()" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold hover:bg-cream flex items-center justify-between">
+            <span>Search ASL Signs</span>
+            <span class="text-slate-400">Lookup</span>
+          </button>
+          <button onclick="toggleTheme()" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold hover:bg-cream flex items-center justify-between">
+            <span>Display Theme</span>
+            <span id="menu-theme-label" class="text-terracotta">Cream Light</span>
+          </button>
+          <button onclick="closeAccountMenu(); openChangePinModal()" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold hover:bg-cream flex items-center justify-between">
+            <span>Passcode Settings</span>
+            <span class="text-slate-400">4-Digit PIN</span>
+          </button>
+          <div class="border-t border-slate-100 pt-1">
+            <button onclick="closeAccountMenu(); openAdultPortalModal()" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-navy hover:bg-mint/10 flex items-center justify-between">
+              <span>Parent &amp; Teacher Portal</span>
+              <span class="text-mint-dark">Adult Access</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile 5-Tab Bar (Fitts's Law: min-height 44px touch targets) -->
+    <nav aria-label="Mobile Navigation" class="flex md:hidden items-center justify-around bg-navy-light px-2 py-1.5 border-t border-white/10 text-xs font-bold">
+      <button onclick="switchTab('home')" id="mnav-home" class="mnav-tab px-2.5 py-2 rounded-xl">Home</button>
+      <button onclick="switchTab('map')" id="mnav-map" class="mnav-tab px-2.5 py-2 rounded-xl">Quest Map</button>
+      <button onclick="switchTab('practice')" id="mnav-practice" class="mnav-tab px-2.5 py-2 rounded-xl">Practice</button>
+      <button onclick="switchTab('progress')" id="mnav-progress" class="mnav-tab px-2.5 py-2 rounded-xl">Progress</button>
+      <button onclick="switchTab('dataset')" id="mnav-dataset" class="mnav-tab px-2.5 py-2 rounded-xl">Datasets</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- Adult Mode Banner (Shown ONLY when an adult is logged into Parent/Teacher workspace) -->
+    <div id="adult-mode-banner" class="hidden rounded-2xl bg-navy text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-sm">
+        <span class="px-2.5 py-1 rounded-lg bg-mint text-white text-xs font-bold uppercase tracking-wider">Adult Workspace</span>
+        <span id="adult-banner-label" class="font-semibold">Viewing Educator &amp; Family Controls</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="switchTab('teacher')" id="adult-btn-teacher" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 transition">Teacher Syllabus</button>
+        <button onclick="switchTab('parent')" id="adult-btn-parent" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 transition">Parent Overview</button>
+        <button onclick="exitAdultWorkspace()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-terracotta hover:bg-terracotta-dark text-white transition">Return to Student View</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: STUDENT HOME (Clean Hierarchy, Consolidated Progress)
+         ========================================================= -->
+    <section id="view-home" class="space-y-8">
+
+      <!-- 4. Simplify Student Profile Selection (Compact Horizontal Selector) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Student Learners">
+          <span class="text-xs font-bold uppercase tracking-wider text-muted mr-1">Learner:</span>
+          <div id="home-student-pills" class="flex flex-wrap items-center gap-2"></div>
+          <button onclick="openNewStudentModal()" class="focus-ring px-3.5 py-2 rounded-2xl border border-dashed border-terracotta/60 text-terracotta hover:bg-terracotta/10 text-xs font-bold transition">
+            + Add Learner
+          </button>
+        </div>
+
+        <!-- 5. Consolidated Learning Progress Strip (Single source of truth) -->
+        <div class="surface-card rounded-2xl px-4 py-2 flex items-center gap-5 text-xs font-bold">
+          <div class="flex items-center gap-1.5" title="Mastered ASL Signs">
+            <span class="w-2.5 h-2.5 rounded-full bg-mint"></span>
+            <span class="text-muted">Mastered:</span>
+            <span id="summary-mastered" class="font-extrabold">14/89</span>
+          </div>
+          <div class="flex items-center gap-1.5" title="Daily Learning Streak">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+            <span class="text-muted">Streak:</span>
+            <span id="summary-streak" class="font-extrabold">4 days</span>
+          </div>
+          <div class="flex items-center gap-1.5" title="Earned Stars">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+            <span class="text-muted">Stars:</span>
+            <span id="summary-stars" class="font-extrabold">248</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Improve Homepage Visual Hierarchy (Focused Welcome Banner + One Primary CTA) -->
+      <div class="rounded-3xl bg-gradient-to-r from-[#F9E3CE] to-[#F4D1B0] text-navy p-6 sm:p-8 border border-[#E7C29E] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-xl">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-terracotta-dark">Welcome back, <span id="hero-student-name">Amina</span></p>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
+            Ready for your next American Sign Language lesson?
+          </h1>
+          <p class="text-sm text-navy/80">
+            Practice real ASL handshapes step by step—starting with the alphabet and everyday signs.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <!-- Primary Action (Fitts's Law: prominent, easy target) -->
+          <button onclick="continueNextLesson()" class="btn-primary focus-ring px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-terracotta-dark text-white font-bold text-sm shadow-sm">
+            Continue Learning
+          </button>
+          <!-- Less prominent secondary action -->
+          <button onclick="switchTab('practice')" class="btn-primary focus-ring px-4 py-3 rounded-2xl bg-white/75 hover:bg-white text-navy font-semibold text-sm border border-[#DFC0A0]">
+            Quick Practice
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Declutter Dataset Cards (6 Consistent Unit Cards: Number, Title, Count, %, Progress Bar) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif text-xl font-bold">ASL Learning Units</h2>
+            <p class="text-xs text-muted">Select a unit to explore lessons on the Quest Map.</p>
+          </div>
+          <button onclick="switchTab('map')" class="focus-ring text-xs font-bold text-terracotta hover:underline px-2 py-1 rounded-lg">
+            Open Full Map →
+          </button>
+        </div>
+
+        <div id="home-units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Separate Section for Dataset Samples (Progressive Disclosure) -->
+      <div class="surface-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-dark">Kaggle ASL Reference Library</span>
+          <h3 class="font-serif text-lg font-bold">Explore Real ASL Dataset Photographs</h3>
+          <p class="text-xs text-muted max-w-lg">
+            All 89 signs are backed by public Kaggle ASL datasets. Inspect sample photos or mount your own local Kaggle dataset folder.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="home-sample-thumbs" class="flex items-center gap-2"></div>
+          <button onclick="switchTab('dataset')" class="btn-primary focus-ring px-4 py-2.5 rounded-2xl surface-subtle hover:border-terracotta text-xs font-bold">
+            Browse Dataset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: WINDING ADVENTURE QUEST MAP
+         ========================================================= -->
+    <section id="view-map" class="hidden space-y-6">
+      <div class="surface-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-terracotta">Guided Curriculum</span>
+            <h2 class="font-serif text-2xl font-bold">ASL Quest Map</h2>
+            <p class="text-xs text-muted">Follow the path or tap any letter below to open its ASL handshape guide.</p>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-sand/60">
+          <div class="text-xs font-bold text-muted mb-2">Alphabet Quick Jump (A–Z):</div>
+          <div id="alphabet-quick-strip" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+      <div id="adventure-map-container" class="space-y-8 pb-10"></div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: GAMIFIED PRACTICE ARENA
+         ========================================================= -->
+    <section id="view-practice" class="hidden space-y-6">
+      <div class="surface-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setPracticeMode('quiz')" id="pmode-quiz" class="btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-bold">Photo Match</button>
+          <button onclick="setPracticeMode('spell')" id="pmode-spell" class="btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-bold">Fingerspell Word</button>
+          <button onclick="setPracticeMode('anatomy')" id="pmode-anatomy" class="btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-bold">Handshape Clue</button>
+          <button onclick="setPracticeMode('mistakes')" id="pmode-mistakes" class="btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-bold">
+            Review Mistakes (<span id="mistake-count-badge">0</span>)
+          </button>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span id="practice-hearts-display" aria-label="Practice Hearts">5 Hearts</span>
+          <button onclick="refillHearts()" class="text-mint-dark hover:underline">Refill</button>
+        </div>
+      </div>
+
+      <div id="practice-arena" class="surface-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto text-center space-y-6">
+        <div class="flex items-center justify-between text-xs font-bold text-muted">
+          <span id="quiz-unit-tag" class="text-terracotta uppercase">UNIT 01 • ASL ALPHABET</span>
+          <span>Combo: <span id="quiz-combo" class="text-mint-dark">0x</span></span>
+        </div>
+
+        <div class="space-y-1">
+          <h2 id="quiz-prompt-title" class="font-serif text-2xl font-bold">Which ASL sign is shown?</h2>
+          <p id="quiz-prompt-sub" class="text-xs text-muted">Look at the handshape and location cue, then select the matching sign.</p>
+        </div>
+
+        <div id="quiz-visual-stage" class="mx-auto max-w-sm rounded-3xl bg-[#FFF5EB] border border-[#EED3B8] p-6 flex flex-col items-center justify-center min-h-[230px] text-navy"></div>
+
+        <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <div id="quiz-feedback-drawer" class="hidden rounded-2xl p-4 text-left border">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="feedback-badge" class="inline-block text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md"></div>
+              <h4 id="feedback-headline" class="font-serif text-base font-bold"></h4>
+              <p id="feedback-explanation" class="text-xs opacity-90"></p>
+            </div>
+            <button onclick="nextPracticeQuestion()" class="btn-primary focus-ring px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-navy shrink-0">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: MY PROGRESS (Consolidated, Clean Metrics)
+         ========================================================= -->
+    <section id="view-progress" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-terracotta">Progress Summary</span>
+          <h2 class="font-serif text-2xl font-bold">Your ASL Learning Journey</h2>
+        </div>
+        <button onclick="refillHearts()" class="btn-primary focus-ring px-4 py-2.5 rounded-xl bg-mint text-white font-bold text-xs">
+          Restore Practice Hearts
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-muted">Overall Completion</div>
+          <div class="font-serif text-3xl font-bold text-mint-dark mt-1" id="prog-percent">16%</div>
+          <div class="text-xs text-muted mt-1"><span id="prog-mastered">14</span> of 89 signs</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-muted">Reward Stars</div>
+          <div class="font-serif text-3xl font-bold text-terracotta mt-1" id="prog-stars">248</div>
+          <div class="text-xs text-muted mt-1">Earned from lessons</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-muted">Daily Streak</div>
+          <div class="font-serif text-3xl font-bold mt-1"><span id="prog-streak">4</span> Days</div>
+          <div class="text-xs text-muted mt-1">Consistent practice</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-muted">Needs Practice</div>
+          <div class="font-serif text-3xl font-bold text-coral mt-1" id="prog-mistakes">0</div>
+          <div class="text-xs text-muted mt-1">Queued for review</div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-serif text-lg font-bold">Completion by Unit</h3>
+        <div id="progress-units-bars" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: KAGGLE DATASETS (Progressive Disclosure of Technical Metadata)
+         ========================================================= -->
+    <section id="view-dataset" class="hidden space-y-6">
+      <div class="surface-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-mint-dark">Dataset Library</span>
+            <h2 class="font-serif text-2xl font-bold">Kaggle ASL Datasets (<span id="ds-total-label">89</span> Signs)</h2>
+            <p class="text-xs text-muted">Inspect dataset mappings or mount a local Kaggle ASL folder (<code class="font-bold">asl_alphabet_train</code>, <code class="font-bold">asl_alphabet_test</code>, or digits).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="btn-primary focus-ring cursor-pointer px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold inline-flex items-center">
+              Mount Local Kaggle Folder
+              <input type="file" webkitdirectory directory multiple accept="image/*" onchange="handleLocalKaggleFolder(event)" class="hidden" />
+            </label>
+            <button onclick="exportDatasetJSON()" class="btn-primary focus-ring px-4 py-2.5 rounded-xl bg-navy text-white text-xs font-bold">Export JSON</button>
+            <button onclick="exportDatasetCSV()" class="btn-primary focus-ring px-4 py-2.5 rounded-xl surface-subtle text-xs font-bold">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Secondary Technical Dataset Details (Moved here from homepage cards per HCI Principle #2) -->
+        <details class="surface-subtle rounded-2xl p-4 text-xs">
+          <summary class="font-bold cursor-pointer select-none text-navy">View Kaggle Dataset Sources &amp; Slugs (4 Repositories)</summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 pt-3 border-t border-sand">
+            <div>
+              <div class="font-bold text-terracotta">Unit 01 • ASL Alphabet</div>
+              <div class="font-mono text-[11px] mt-0.5">grassknoted/asl-alphabet</div>
+              <p class="text-muted mt-1">26 ASL letters (A–Z).</p>
+            </div>
+            <div>
+              <div class="font-bold text-mint-dark">Unit 02 • ASL Digits</div>
+              <div class="font-mono text-[11px] mt-0.5">ardamavi/sign-language-digits-dataset</div>
+              <p class="text-muted mt-1">ASL numbers 0–20.</p>
+            </div>
+            <div>
+              <div class="font-bold text-terracotta">Unit 03 • Control Signs</div>
+              <div class="font-mono text-[11px] mt-0.5">grassknoted/asl-alphabet</div>
+              <p class="text-muted mt-1">SPACE, DEL, and NOTHING classes.</p>
+            </div>
+            <div>
+              <div class="font-bold text-mint-dark">Units 04–06 • WLASL-2000</div>
+              <div class="font-mono text-[11px] mt-0.5">risangbaskoro/wlasl-processed</div>
+              <p class="text-muted mt-1">39 core ASL vocabulary glosses.</p>
+            </div>
+          </div>
+        </details>
+
+        <div id="local-kaggle-status" class="hidden p-3 rounded-xl bg-mint/15 border border-mint/30 text-xs font-bold text-mint-dark"></div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap gap-3">
+          <input id="ds-search" oninput="renderDatasetTable()" type="text" placeholder="Search ASL sign, handshape, or dataset file..." class="focus-ring flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-sand text-xs font-medium text-navy bg-white" />
+          <select id="ds-unit-filter" onchange="renderDatasetTable()" class="focus-ring px-4 py-2.5 rounded-xl border border-sand text-xs font-bold text-navy bg-white">
+            <option value="all">All 6 Units (89 Signs)</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-sand text-muted uppercase">
+                <th class="py-3 px-3">Unit</th>
+                <th class="py-3 px-3">Photo</th>
+                <th class="py-3 px-3">ASL Sign</th>
+                <th class="py-3 px-3">Kaggle Source</th>
+                <th class="py-3 px-3">Handshape &amp; Movement</th>
+                <th class="py-3 px-3 text-right">Lesson</th>
+              </tr>
+            </thead>
+            <tbody id="dataset-table-body" class="divide-y divide-sand/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: ADULT-ONLY TEACHER SYLLABUS VIEW (Separated from Student UI)
+         ========================================================= -->
+    <section id="view-teacher" class="hidden space-y-6">
+      <div class="surface-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-mint-dark">Educator Workspace</span>
+          <h2 class="font-serif text-2xl font-bold">ASL Curriculum &amp; Student Mastery</h2>
+          <p class="text-xs text-muted">Inspect individual learner mastery across all 89 ASL signs.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="teacher-student-select" class="text-xs font-bold text-muted">Learner:</label>
+          <select id="teacher-student-select" onchange="renderTeacherView()" class="focus-ring px-3.5 py-2 rounded-xl border border-sand text-xs font-bold text-navy bg-white"></select>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="teacher-unit-filters" class="flex flex-wrap gap-1.5"></div>
+          <input id="teacher-search-input" oninput="renderTeacherView()" type="text" placeholder="Filter signs..." class="focus-ring px-3.5 py-2 rounded-xl border border-sand text-xs font-medium text-navy bg-white w-full sm:w-56" />
+        </div>
+        <div id="teacher-signs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 7: ADULT-ONLY PARENT PORTAL (Separated from Student UI)
+         ========================================================= -->
+    <section id="view-parent" class="hidden space-y-6">
+      <div class="surface-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-mint-dark">Family Overview</span>
+          <h2 class="font-serif text-2xl font-bold">Learner Milestones &amp; Encouragement</h2>
+          <p class="text-xs text-muted">Track progress and award bonus stars directly to a learner's profile.</p>
+        </div>
+      </div>
+      <div id="parent-children-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: ON-DEMAND PASSCODE DIALOG (Only shown when switching to a protected profile)
+       ========================================================= -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="bg-white text-navy rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-sand space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-muted">Protected Profile</span>
+        <button onclick="closePinModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 font-bold text-sm" aria-label="Close">✕</button>
+      </div>
+      <div>
+        <div id="pin-avatar" class="w-12 h-12 rounded-2xl mx-auto bg-terracotta text-white font-bold text-lg flex items-center justify-center mb-2">B</div>
+        <h3 id="pin-modal-title" class="font-serif text-xl font-bold">Switch to Brian</h3>
+        <p id="pin-modal-hint" class="text-xs text-slate-500 mt-0.5">Enter 4-digit passcode (Default: 2222)</p>
+      </div>
+
+      <div id="pin-dots-box" class="flex justify-center gap-3 py-2">
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-navy/30"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-navy/30"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-navy/30"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-navy/30"></span>
+      </div>
+      <p id="pin-error-msg" class="text-xs font-bold text-coral h-4"></p>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="pressPinDigit('1')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">1</button>
+        <button onclick="pressPinDigit('2')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">2</button>
+        <button onclick="pressPinDigit('3')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">3</button>
+        <button onclick="pressPinDigit('4')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">4</button>
+        <button onclick="pressPinDigit('5')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">5</button>
+        <button onclick="pressPinDigit('6')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">6</button>
+        <button onclick="pressPinDigit('7')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">7</button>
+        <button onclick="pressPinDigit('8')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">8</button>
+        <button onclick="pressPinDigit('9')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">9</button>
+        <button onclick="clearPinDigits()" class="btn-primary py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-600">Clear</button>
+        <button onclick="pressPinDigit('0')" class="btn-primary py-2.5 rounded-xl bg-cream hover:bg-orange-50 border border-sand font-bold text-base">0</button>
+        <button onclick="backspacePinDigit()" class="btn-primary py-2.5 rounded-xl bg-slate-100 text-sm font-bold text-slate-600">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: SEPARATE ADULT ACCESS PORTAL (Teacher & Parent Login)
+       ========================================================= -->
+  <div id="adult-portal-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-navy rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sand space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-dark">Grown-Ups Only</span>
+          <h3 class="font-serif text-xl font-bold">Parent &amp; Teacher Access</h3>
+        </div>
+        <button onclick="closeAdultPortalModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">Select an adult account below to verify your 4-digit passcode and open educator or family controls.</p>
+      <div id="adult-accounts-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CREATE NEW LEARNER PROFILE
+       ========================================================= -->
+  <div id="new-student-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <form onsubmit="handleCreateStudent(event)" class="bg-white text-navy rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sand space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold">Add Learner Profile</h3>
+        <button type="button" onclick="closeNewStudentModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Learner Name</label>
+        <input id="new-student-name" type="text" required placeholder="e.g. David" class="w-full px-3.5 py-2.5 rounded-xl border border-sand text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Age or Level Note</label>
+        <input id="new-student-sub" type="text" placeholder="e.g. Age 10" class="w-full px-3.5 py-2.5 rounded-xl border border-sand text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">4-Digit Passcode</label>
+        <input id="new-student-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="e.g. 2580" class="w-full px-3.5 py-2.5 rounded-xl border border-sand text-sm font-bold tracking-widest" />
+      </div>
+      <button type="submit" class="btn-primary w-full py-3 rounded-xl bg-terracotta text-white font-bold text-sm">Create Learner Profile</button>
+    </form>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: CHANGE PASSCODE
+       ========================================================= -->
+  <div id="change-pin-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white text-navy rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-sand space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-lg font-bold">Change Passcode</h3>
+        <button onclick="closeChangePinModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">New 4-digit passcode for <strong id="pin-modal-username">Amina</strong>:</p>
+      <input id="new-pin-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 digits" class="w-full px-4 py-2.5 rounded-xl border border-sand text-center text-lg font-bold tracking-widest" />
+      <button onclick="saveNewPasscode()" class="btn-primary w-full py-2.5 rounded-xl bg-terracotta text-white font-bold text-sm">Save Passcode</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: SIGN LESSON & PRACTICE MIRROR
+       ========================================================= -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden bg-navy/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="bg-white text-navy rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-sand space-y-5 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span id="modal-unit-label" class="text-xs font-extrabold uppercase tracking-wider text-terracotta">UNIT 01</span>
+          <h3 id="modal-sign-title" class="font-serif text-2xl font-bold">Letter A</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateModalSign(-1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">← Prev</button>
+          <button onclick="navigateModalSign(1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">Next →</button>
+          <button onclick="closeLessonModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+        <div id="modal-diagram-box" class="rounded-2xl bg-[#FFF5EB] border border-[#EED3B8] p-5 flex flex-col items-center justify-center min-h-[240px]"></div>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-cream border border-sand">
+            <span class="font-extrabold uppercase text-terracotta block">Handshape</span>
+            <p id="modal-handshape" class="font-semibold text-navy mt-0.5"></p>
+          </div>
+          <div class="p-3 rounded-xl bg-cream border border-sand">
+            <span class="font-extrabold uppercase text-mint-dark block">Location &amp; Movement</span>
+            <p id="modal-movement" class="font-semibold text-navy mt-0.5"></p>
+          </div>
+          <div class="p-3 rounded-xl bg-cream border border-sand">
+            <span class="font-extrabold uppercase text-navy block">ASL Notes</span>
+            <p id="modal-asl-note" class="text-slate-600 mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-navy">Practice Mirror</span>
+          <div class="flex gap-2">
+            <button onclick="startWebcamMirror()" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-bold">Open Camera</button>
+            <button onclick="simulateWebcamCheck(true)" class="px-3 py-1.5 rounded-lg bg-mint/15 text-mint-dark text-xs font-bold">Test Match</button>
+            <button onclick="simulateWebcamCheck(false)" class="px-3 py-1.5 rounded-lg bg-coral/15 text-coral text-xs font-bold">Test Retry</button>
+          </div>
+        </div>
+        <video id="webcam-video" autoplay playsinline muted class="hidden w-full h-40 object-cover rounded-xl bg-black"></video>
+        <p id="webcam-feedback" class="text-xs text-slate-500">Use your camera to mirror the handshape shown above.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button onclick="markCurrentSignMastered()" class="btn-primary flex-1 py-3 rounded-2xl bg-mint hover:bg-mint-dark text-white font-bold text-sm">
+          Mark Sign Mastered (+10 Stars)
+        </button>
+        <button onclick="closeLessonModal()" class="btn-primary px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-navy">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. KAGGLE ASL IMAGE REGISTRY & CURRICULUM DATA
+    // ==========================================
+    const KAGGLE_GITHUB_MIRROR = 'https://raw.githubusercontent.com/grassknoted/Unvoiced/master/Test%20Images';
+    const WIKIMEDIA_SIGN_BASE = 'https://commons.wikimedia.org/wiki/Special:FilePath';
+
+    const KAGGLE_CLASS_IMAGES = {};
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+      KAGGLE_CLASS_IMAGES[letter] = {
+        primary: `${KAGGLE_GITHUB_MIRROR}/${letter}_test.jpg`,
+        fallback: `${WIKIMEDIA_SIGN_BASE}/Sign_language_${letter}.svg`
+      };
+    });
+    ['space', 'del', 'nothing'].forEach(special => {
+      KAGGLE_CLASS_IMAGES[special.toUpperCase()] = {
+        primary: `${KAGGLE_GITHUB_MIRROR}/${special}_test.jpg`,
+        fallback: `${WIKIMEDIA_SIGN_BASE}/Sign_language_B.svg`
+      };
+    });
+
+    const LOCAL_KAGGLE_BLOBS = {};
+
+    function getKaggleImageForSign(sign) {
+      const key = sign.kaggleClassKey;
+      if (LOCAL_KAGGLE_BLOBS[key] && LOCAL_KAGGLE_BLOBS[key].length > 0) {
+        return {
+          primary: LOCAL_KAGGLE_BLOBS[key][0],
+          fallback: (KAGGLE_CLASS_IMAGES[key] || KAGGLE_CLASS_IMAGES['A']).fallback
+        };
+      }
+      return KAGGLE_CLASS_IMAGES[key] || KAGGLE_CLASS_IMAGES['A'];
+    }
+
+    const UNITS = [
+      { id: 1, code: 'UNIT 01', title: 'ASL Alphabet (A–Z)', datasetSlug: 'grassknoted/asl-alphabet', icon: 'AZ' },
+      { id: 2, code: 'UNIT 02', title: 'Numbers & Digits (0–20)', datasetSlug: 'ardamavi/sign-language-digits-dataset', icon: '123' },
+      { id: 3, code: 'UNIT 03', title: 'Fingerspelling Controls', datasetSlug: 'grassknoted/asl-alphabet', icon: 'CTL' },
+      { id: 4, code: 'UNIT 04', title: 'Greetings & Polite Signs', datasetSlug: 'risangbaskoro/wlasl-processed', icon: 'HI' },
+      { id: 5, code: 'UNIT 05', title: 'Family & People', datasetSlug: 'sttaseen/wlasl2000-resized', icon: 'FAM' },
+      { id: 6, code: 'UNIT 06', title: 'Everyday Actions & Food', datasetSlug: 'risangbaskoro/wlasl-processed', icon: 'DAY' }
+    ];
+
+    const ALPHABET_SPECS = {
+      A: ['Closed fist, thumb resting upright on side of index finger', 'Neutral space at shoulder height', 'Hold steady, palm facing forward', 'Standard ASL fingerspelling letter A'],
+      B: ['Four fingers straight together, thumb tucked across palm', 'Shoulder height, palm forward', 'Hold upright and steady', 'Keep all four fingers pressed tightly together'],
+      C: ['Curved fingers and thumb forming a C-shape', 'Shoulder height, facing slightly left', 'Hold C arc clearly', 'Forms a clean open semicircle'],
+      D: ['Index finger pointing straight up; thumb touches middle, ring & pinky', 'Shoulder height, palm forward', 'Hold steady upright', 'Looks like a lowercase d from the side view'],
+      E: ['All four fingertips curled down onto top of bent thumb', 'Shoulder height, palm forward', 'Hold compact claw', 'Keep thumb tucked horizontally beneath fingertips'],
+      F: ['Index tip and thumb form an OK circle; middle, ring & pinky spread up', 'Shoulder height, palm forward', 'Hold steady', 'Also serves as the base handshape for ASL number 9'],
+      G: ['Index finger and thumb parallel pointing sideways', 'Chest/shoulder height, palm inward', 'Hold horizontally', 'Thumb and index stay parallel without touching'],
+      H: ['Index and middle fingers extended sideways together', 'Shoulder height, palm inward', 'Hold horizontal two-finger beam', 'Thumb tucks over ring and pinky'],
+      I: ['Pinky finger extended straight up; other fingers closed in fist', 'Shoulder height, palm forward', 'Hold upright', 'Base handshape for dynamic letter J'],
+      J: ['Pinky extended up from closed fist', 'Shoulder height', 'Trace a J-hook downward and curve inward', 'Dynamic motion letter in ASL'],
+      K: ['Index up, middle angled forward, thumb pressed between them', 'Shoulder height, palm forward', 'Hold steady V with thumb bridge', 'Keep ring & pinky curled down'],
+      L: ['Index finger straight up and thumb straight out at 90 degrees', 'Shoulder height, palm forward', 'Hold crisp L-angle', 'Forms a clear right angle'],
+      M: ['Thumb tucked underneath index, middle, and ring fingers', 'Shoulder height, palm forward', 'Three fingers drape over thumb', 'Distinguished from N by 3 fingers over the thumb'],
+      N: ['Thumb tucked underneath index and middle fingers only', 'Shoulder height, palm forward', 'Two fingers drape over thumb', 'Ring and pinky stay curled in'],
+      O: ['All fingertips meet thumb tip to form a round O', 'Shoulder height, palm slightly side', 'Hold round oval', 'Keep center circle open'],
+      P: ['Same handshape as K, pitched downward', 'Chest height, fingers pointing down', 'Hold downward angle', 'Wrist tilts forward cleanly'],
+      Q: ['Same handshape as G, pitched downward', 'Chest height, index & thumb pointing down', 'Hold downward pinch', 'Thumb and index remain parallel'],
+      R: ['Index and middle fingers crossed over each other', 'Shoulder height, palm forward', 'Hold crossed fingers upright', 'Thumb holds down ring & pinky'],
+      S: ['Closed fist with thumb wrapped across the front of curled fingers', 'Shoulder height, palm forward', 'Hold tight fist', 'Thumb crosses front (unlike A where thumb is on side)'],
+      T: ['Closed fist with thumb tucked between index and middle fingers', 'Shoulder height, palm forward', 'Hold steady', '1 finger over thumb (M=3, N=2, T=1)'],
+      U: ['Index and middle fingers straight up pressed tightly together', 'Shoulder height, palm forward', 'Hold upright together', 'Fingers touch together (unlike V)'],
+      V: ['Index and middle fingers raised and spread apart in a V', 'Shoulder height, palm forward', 'Hold clear V spread', 'Same handshape as ASL number 2'],
+      W: ['Index, middle, and ring fingers spread upward; thumb holds pinky', 'Shoulder height, palm forward', 'Hold three-finger fan', 'Same handshape as ASL number 6'],
+      X: ['Index finger bent like a hook; other fingers closed', 'Shoulder height, palm side/forward', 'Hold bent hook', 'Looks like a curved hook'],
+      Y: ['Thumb and pinky extended out; three middle fingers curled down', 'Shoulder height, palm forward', 'Hold shaka-style Y', 'Used in initialized ASL signs like YELLOW & PLAY'],
+      Z: ['Index finger extended', 'Shoulder height', 'Draw a Z in the air (across, diagonal down, across)', 'Dynamic motion letter in ASL']
+    };
+
+    const SIGN_DATASET = [];
+
+    Object.keys(ALPHABET_SPECS).forEach(letter => {
+      const [handshape, location, movement, aslNote] = ALPHABET_SPECS[letter];
+      SIGN_DATASET.push({
+        id: `alpha-${letter}`,
+        unit: 1,
+        word: `Letter ${letter}`,
+        shortLabel: letter,
+        isLetter: true,
+        kaggleClassKey: letter,
+        datasetFile: `asl-alphabet/${letter}_test.jpg`,
+        handshape, location, movement, aslNote
+      });
+    });
+
+    const NUMBER_SPECS = [
+      ['Number 0', 'O', 'digits/0.jpg', 'O-handshape', 'Shoulder height', 'Hold round O facing forward', 'Matches Kaggle Digits class 0'],
+      ['Number 1', 'D', 'digits/1.jpg', 'Index finger straight up', 'Shoulder height', 'Hold 1 finger upright', 'Matches Kaggle Digits class 1'],
+      ['Number 2', 'V', 'digits/2.jpg', 'Index & middle fingers up in V', 'Shoulder height', 'Hold 2 fingers spread', 'Matches Kaggle Digits class 2'],
+      ['Number 3', 'W', 'digits/3.jpg', 'Thumb, index & middle extended', 'Shoulder height', 'Hold 3 fingers (thumb included)', 'Matches Kaggle Digits class 3'],
+      ['Number 4', 'B', 'digits/4.jpg', 'Four fingers upright, thumb tucked', 'Shoulder height', 'Hold 4 fingers spread', 'Matches Kaggle Digits class 4'],
+      ['Number 5', 'B', 'digits/5.jpg', 'All 5 fingers spread open', 'Shoulder height', 'Hold open 5-hand', 'Matches Kaggle Digits class 5'],
+      ['Number 6', 'W', 'digits/6.jpg', 'Pinky tip touches thumb tip', 'Shoulder height', 'Three middle fingers spread up', 'Matches Kaggle Digits class 6'],
+      ['Number 7', 'F', 'digits/7.jpg', 'Ring fingertip touches thumb tip', 'Shoulder height', 'Index, middle & pinky extended', 'Matches Kaggle Digits class 7'],
+      ['Number 8', 'F', 'digits/8.jpg', 'Middle fingertip touches thumb tip', 'Shoulder height', 'Index, ring & pinky extended', 'Matches Kaggle Digits class 8'],
+      ['Number 9', 'F', 'digits/9.jpg', 'Index fingertip touches thumb tip', 'Shoulder height', 'Middle, ring & pinky extended', 'Matches Kaggle Digits class 9'],
+      ['Number 10', 'A', 'digits/10.jpg', 'Thumbs-up A-hand', 'Shoulder height', 'Shake thumb gently side to side', 'ASL numbers 10+ add motion'],
+      ['Number 11', 'D', 'digits/11.jpg', 'Closed fist flicking index up', 'Shoulder height', 'Flick index finger upward twice', 'Palm faces inward in ASL'],
+      ['Number 12', 'V', 'digits/12.jpg', 'Closed fist flicking index & middle', 'Shoulder height', 'Flick two fingers upward twice', 'Palm faces inward in ASL'],
+      ['Number 13', 'W', 'digits/13.jpg', 'Thumb, index & middle extended', 'Shoulder height', 'Bend index & middle fingers twice', 'Thumb stays straight out'],
+      ['Number 14', 'B', 'digits/14.jpg', 'Four fingers extended, thumb tucked', 'Shoulder height', 'Bend four fingers together twice', 'Palm faces inward'],
+      ['Number 15', 'B', 'digits/15.jpg', 'Open 5-hand, thumb out', 'Shoulder height', 'Wave/bend four fingers twice', 'Thumb stays extended'],
+      ['Number 16', 'W', 'digits/16.jpg', 'Number 6 handshape', 'Shoulder height', 'Twist wrist outward from 10 to 6', 'Combines 10 + 6 twist'],
+      ['Number 17', 'F', 'digits/17.jpg', 'Number 7 handshape', 'Shoulder height', 'Twist wrist outward twice', 'Combines 10 + 7 twist'],
+      ['Number 18', 'F', 'digits/18.jpg', 'Number 8 handshape', 'Shoulder height', 'Twist wrist outward twice', 'Combines 10 + 8 twist'],
+      ['Number 19', 'F', 'digits/19.jpg', 'Number 9 handshape', 'Shoulder height', 'Twist wrist outward twice', 'Combines 10 + 9 twist'],
+      ['Number 20', 'G', 'digits/20.jpg', 'Index & thumb pinching (G-hand)', 'Shoulder height', 'Tap index and thumb together twice', 'ASL 20 pinch motion']
+    ];
+
+    NUMBER_SPECS.forEach(([word, clsKey, fileTag, handshape, location, movement, aslNote], idx) => {
+      SIGN_DATASET.push({
+        id: `num-${idx}`,
+        unit: 2,
+        word,
+        shortLabel: word.replace('Number ', '#'),
+        isLetter: false,
+        kaggleClassKey: clsKey,
+        datasetFile: fileTag,
+        handshape, location, movement, aslNote
+      });
+    });
+
+    const CONTROL_SPECS = [
+      ['SPACE (Word Break)', 'SPACE', 'asl-alphabet/space_test.jpg', 'Open palm / relaxed neutral hand', 'Neutral signing space', 'Shift hand slightly right between fingerspelled words', 'Kaggle asl-alphabet class 27: SPACE'],
+      ['DELETE (Correction)', 'DEL', 'asl-alphabet/del_test.jpg', 'Pinched retracting handshape', 'Neutral signing space', 'Retract hand back to indicate letter correction', 'Kaggle asl-alphabet class 28: DEL'],
+      ['NOTHING (Idle / Rest)', 'NOTHING', 'asl-alphabet/nothing_test.jpg', 'Empty frame / relaxed hands at rest', 'Below chest / resting', 'Hands lowered out of signing box when idle', 'Kaggle asl-alphabet class 29: NOTHING']
+    ];
+
+    CONTROL_SPECS.forEach(([word, clsKey, fileTag, handshape, location, movement, aslNote], idx) => {
+      SIGN_DATASET.push({
+        id: `ctrl-${idx}`,
+        unit: 3,
+        word,
+        shortLabel: clsKey,
+        isLetter: false,
+        kaggleClassKey: clsKey,
+        datasetFile: fileTag,
+        handshape, location, movement, aslNote
+      });
+    });
+
+    const WLASL_SPECS = [
+      [4, 'HELLO', 'B', 'wlasl/hello.mp4', 'Open B-hand / flat palm', 'Forehead / temple', 'Salute outward from forehead with a warm smile', 'WLASL-2000 core greeting gloss'],
+      [4, 'THANK YOU', 'B', 'wlasl/thank_you.mp4', 'Flat open hand', 'Chin / lips', 'Touch chin with fingertips and move forward', 'WLASL-2000 high-frequency polite gloss'],
+      [4, 'PLEASE', 'B', 'wlasl/please.mp4', 'Flat open hand', 'Center of chest', 'Rub chest in a gentle circular motion', 'Pair with polite facial expression in ASL'],
+      [4, 'SORRY', 'S', 'wlasl/sorry.mp4', 'Closed S-fist', 'Center of chest', 'Rub fist in a circle over the heart', 'Expressive empathetic brow in ASL'],
+      [4, 'YES', 'S', 'wlasl/yes.mp4', 'Closed S-fist', 'Shoulder height', 'Nod fist up and down like a nodding head', 'WLASL-2000 affirmative gloss'],
+      [4, 'NO', 'H', 'wlasl/no.mp4', 'Index, middle & thumb', 'Shoulder height', 'Snap index and middle fingers onto thumb twice', 'WLASL-2000 negative gloss'],
+      [4, 'HELP', 'A', 'wlasl/help.mp4', 'A-fist resting on flat palm', 'Chest height', 'Lift closed fist upward supported by flat base palm', 'Directional verb in ASL grammar'],
+      [4, 'NAME', 'H', 'wlasl/name.mp4', 'H-handshape (two fingers)', 'Chest height', 'Tap two fingers of dominant H-hand onto base H-hand twice', 'Followed by fingerspelling your name'],
+      [4, 'NICE TO MEET YOU', 'D', 'wlasl/meet.mp4', 'Index fingers + flat palms', 'Neutral chest space', 'Bring two upright index fingers together, then clasp hands', 'Standard ASL introduction phrase'],
+      [4, 'GOOD MORNING', 'B', 'wlasl/morning.mp4', 'Flat open hand', 'Crook of opposite arm', 'Raise flat hand upward from crook of arm', 'Compound ASL time greeting'],
+      [4, 'HOW ARE YOU', 'B', 'wlasl/how.mp4', 'Curved B-hands', 'Chest space', 'Roll knuckles forward into open palms + point', 'Pair with furrowed WH-question eyebrows'],
+      [4, 'UNDERSTAND', 'D', 'wlasl/understand.mp4', 'Index finger', 'Temple / forehead', 'Flick index finger upward near temple', 'WLASL-2000 comprehension gloss'],
+
+      [5, 'MOTHER', 'B', 'wlasl/mother.mp4', 'Open 5-hand spread', 'Chin', 'Tap thumb tip against chin twice', 'ASL female signs anchor on lower half of face'],
+      [5, 'FATHER', 'B', 'wlasl/father.mp4', 'Open 5-hand spread', 'Forehead', 'Tap thumb tip against forehead twice', 'ASL male signs anchor on upper half of face'],
+      [5, 'SISTER', 'L', 'wlasl/sister.mp4', 'L-hands / A-hands', 'Chin down to neutral', 'Tap thumb at chin, then bring hands together level', 'Combines female anchor + SIBLING'],
+      [5, 'BROTHER', 'L', 'wlasl/brother.mp4', 'L-hands / A-hands', 'Forehead down to neutral', 'Tap thumb at forehead, then bring hands together level', 'Combines male anchor + SIBLING'],
+      [5, 'FAMILY', 'F', 'wlasl/family.mp4', 'Both F-hands', 'Chest height', 'Circle both F-hands outward until pinkies meet', 'Initialized with ASL letter F'],
+      [5, 'FRIEND', 'X', 'wlasl/friend.mp4', 'Hooked index fingers (X)', 'Chest height', 'Hook index fingers together, then flip and hook again', 'WLASL-2000 social relationship gloss'],
+      [5, 'BABY', 'B', 'wlasl/baby.mp4', 'Cradled forearms', 'Chest height', 'Rock arms gently side-to-side like holding an infant', 'Iconic two-arm ASL noun'],
+      [5, 'BOY', 'C', 'wlasl/boy.mp4', 'Flat C / B grasp', 'Forehead cap brim', 'Close fingers near forehead like a cap brim', 'Upper-face masculine ASL anchor'],
+      [5, 'GIRL', 'A', 'wlasl/girl.mp4', 'Closed A-hand with thumb out', 'Cheek / jawline', 'Brush thumb downward along jawline toward chin', 'Lower-face feminine ASL anchor'],
+      [5, 'TEACHER', 'O', 'wlasl/teacher.mp4', 'Flattened O-hands + agent', 'Temples to chest', 'Move flattened O-hands forward from temples + person marker', 'Uses ASL Agent (-ER) suffix'],
+      [5, 'STUDENT', 'O', 'wlasl/student.mp4', 'Open hand to forehead + agent', 'Base palm to forehead', 'Grab knowledge from base palm to forehead + person marker', 'LEARN + PERSON agent compound'],
+      [5, 'PERSON', 'P', 'wlasl/person.mp4', 'Both P-hands', 'Shoulder to waist', 'Move both P-hands straight downward along sides of torso', 'Initialized with ASL letter P'],
+
+      [6, 'BOOK', 'B', 'wlasl/book.mp4', 'Flat palms together', 'Chest height', 'Open palms like opening the covers of a book', 'WLASL-2000 #1 most-sampled gloss'],
+      [6, 'DRINK', 'C', 'wlasl/drink.mp4', 'C-handshape', 'Mouth', 'Tilt C-hand toward mouth as if sipping from a cup', 'WLASL-2000 #2 most-sampled gloss'],
+      [6, 'EAT / FOOD', 'O', 'wlasl/eat.mp4', 'Flattened O-hand', 'Lips / mouth', 'Tap fingertips to mouth twice', 'WLASL-2000 core daily noun/verb'],
+      [6, 'WATER', 'W', 'wlasl/water.mp4', 'W-handshape (3 fingers)', 'Chin / lips', 'Tap index side of W-hand against chin twice', 'Initialized with ASL letter W'],
+      [6, 'SCHOOL', 'B', 'wlasl/school.mp4', 'Flat open palms', 'Chest height', 'Clap open hands together twice cleanly', 'WLASL-2000 education gloss'],
+      [6, 'COMPUTER', 'C', 'wlasl/computer.mp4', 'C-handshape', 'Forearm / upper arm', 'Move C-hand upward along non-dominant forearm', 'WLASL-2000 #3 most-sampled gloss'],
+      [6, 'GO', 'D', 'wlasl/go.mp4', 'Both index fingers (D)', 'Chest space', 'Arc both index fingers forward away from body', 'WLASL-2000 core motion verb'],
+      [6, 'CHAIR', 'U', 'wlasl/chair.mp4', 'Bent U-hands', 'Chest height', 'Tap dominant bent U-fingers onto base U-fingers twice', 'Noun-verb pair with SIT'],
+      [6, 'HAPPY', 'B', 'wlasl/happy.mp4', 'Flat open hands', 'Upper chest', 'Brush upward twice on chest with joyful smile', 'Non-manual facial expression is required'],
+      [6, 'LOVE', 'S', 'wlasl/love.mp4', 'Crossed fists (S-hands)', 'Across chest', 'Cross arms over chest in a self-hug motion', 'WLASL-2000 emotion gloss'],
+      [6, 'PLAY', 'Y', 'wlasl/play.mp4', 'Y-hands (thumb & pinky out)', 'Neutral space', 'Twist both Y-hands back and forth playfully', 'Initialized with ASL letter Y'],
+      [6, 'WORK', 'S', 'wlasl/work.mp4', 'Both S-fists', 'Chest height', 'Tap wrist of dominant S-fist onto back of base S-fist twice', 'WLASL-2000 everyday verb/noun'],
+      [6, 'HOME', 'O', 'wlasl/home.mp4', 'Flattened O-hand', 'Mouth to cheek', 'Touch fingertips near mouth then move to upper cheek', 'Combines EAT + SLEEP locations'],
+      [6, 'TIME', 'D', 'wlasl/time.mp4', 'Index finger (D)', 'Non-dominant wrist', 'Tap index finger onto back of wrist like a wristwatch', 'Foundational ASL time marker'],
+      [6, 'LEARN', 'B', 'wlasl/learn.mp4', 'Open 5-hand closing to O', 'Base palm to forehead', 'Draw fingers up from open palm to forehead', 'WLASL-2000 academic action gloss']
+    ];
+
+    WLASL_SPECS.forEach(([unit, word, clsKey, fileTag, handshape, location, movement, aslNote], idx) => {
+      SIGN_DATASET.push({
+        id: `wlasl-${unit}-${idx}`,
+        unit,
+        word,
+        shortLabel: word.split(' ')[0],
+        isLetter: false,
+        kaggleClassKey: clsKey,
+        datasetFile: fileTag,
+        handshape, location, movement, aslNote
+      });
+    });
+
+    function renderKaggleImageHTML(sign, sizeClass = 'w-32 h-32') {
+      const imgData = getKaggleImageForSign(sign);
+      return `
+        <img
+          src="${imgData.primary}"
+          onerror="this.onerror=null; this.src='${imgData.fallback}';"
+          alt="${sign.word} ASL handshape"
+          class="${sizeClass} object-cover rounded-2xl border border-sand bg-white"
+        />
+      `;
+    }
+
+    function buildSignDiagramHTML(sign) {
+      const label = sign.isLetter ? `Letter ${sign.shortLabel}` : sign.word;
+      return `
+        <div class="flex flex-col items-center justify-center text-center space-y-2.5">
+          ${renderKaggleImageHTML(sign, 'w-36 h-36')}
+          <div class="font-serif font-bold text-base text-navy">${label}</div>
+          <div class="text-xs text-slate-600 max-w-[230px]">${sign.handshape}</div>
+        </div>
+      `;
+    }
+
+    function handleLocalKaggleFolder(event) {
+      const files = Array.from(event.target.files || []);
+      let loadedCount = 0;
+      files.forEach(file => {
+        if (!file.type.startsWith('image/')) return;
+        const pathParts = (file.webkitRelativePath || file.name).split('/');
+        let detectedKey = null;
+        for (let i = pathParts.length - 2; i >= 0; i--) {
+          const folder = pathParts[i].trim().toUpperCase();
+          if (/^([A-Z]|SPACE|DEL|NOTHING|[0-9])$/.test(folder)) {
+            detectedKey = folder;
+            break;
+          }
+        }
+        if (!detectedKey) {
+          const fname = file.name.trim().toUpperCase();
+          const m = fname.match(/^([A-Z]|SPACE|DEL|NOTHING|[0-9])(_|\d|\.)/);
+          if (m) detectedKey = m[1];
+        }
+        if (detectedKey) {
+          if (!LOCAL_KAGGLE_BLOBS[detectedKey]) LOCAL_KAGGLE_BLOBS[detectedKey] = [];
+          LOCAL_KAGGLE_BLOBS[detectedKey].push(URL.createObjectURL(file));
+          loadedCount++;
+        }
+      });
+
+      const statusBox = document.getElementById('local-kaggle-status');
+      statusBox.classList.remove('hidden');
+      if (loadedCount > 0) {
+        statusBox.textContent = `Mounted ${loadedCount} local Kaggle images across ${Object.keys(LOCAL_KAGGLE_BLOBS).length} classes.`;
+        renderDatasetTable();
+        refreshAllUI();
+      } else {
+        statusBox.textContent = 'No A–Z or digit folders detected. Select a Kaggle ASL folder (e.g. asl_alphabet_train).';
+      }
+    }
+
+    // ==========================================
+    // 2. STATE & STUDENT-FIRST SESSION (No blocking login wall on startup)
+    // ==========================================
+    const DEFAULT_PROFILES = {
+      amina: { id: 'amina', name: 'Amina', role: 'student', subtitle: 'Age 9', pin: '1111', color: 'bg-terracotta', stars: 248, streak: 4, hearts: 5, mastered: ['alpha-A','alpha-B','alpha-C','alpha-D','alpha-E','alpha-F','alpha-G','alpha-H','alpha-I','alpha-J','alpha-K','alpha-L','alpha-M','alpha-N'], mistakes: ['alpha-M', 'num-3'], chests: [] },
+      brian: { id: 'brian', name: 'Brian', role: 'student', subtitle: 'Age 11', pin: '2222', color: 'bg-mint', stars: 310, streak: 6, hearts: 5, mastered: ['alpha-A','alpha-B','alpha-C','alpha-D','alpha-E','alpha-F','alpha-G','wlasl-4-0','wlasl-4-1'], mistakes: ['alpha-T'], chests: [] },
+      samir: { id: 'samir', name: 'Samir', role: 'student', subtitle: 'Age 7', pin: '3333', color: 'bg-gold', stars: 125, streak: 2, hearts: 5, mastered: ['alpha-A','alpha-B','alpha-C','alpha-D'], mistakes: ['alpha-E'], chests: [] },
+      teacher: { id: 'teacher', name: 'Ms. Wanjiku', role: 'teacher', subtitle: 'Lead ASL Educator', pin: '4444', color: 'bg-navy', stars: 500, streak: 12, hearts: 5, mastered: SIGN_DATASET.map(s => s.id), mistakes: [], chests: [] },
+      parent: { id: 'parent', name: 'Parent Guardian', role: 'parent', subtitle: 'Family Account', pin: '5555', color: 'bg-mint-dark', stars: 400, streak: 8, hearts: 5, mastered: [], mistakes: [], chests: [] }
+    };
+
+    let appState = {
+      profiles: JSON.parse(localStorage.getItem('sq_hci_profiles_v1')) || DEFAULT_PROFILES,
+      activeUserId: 'amina', // Student-first default experience
+      pendingSwitchId: null,
+      pinBuffer: '',
+      activeTab: 'home',
+      teacherUnitFilter: 'all',
+      practiceMode: 'quiz',
+      quizCombo: 0,
+      currentQuizSign: null,
+      currentModalSign: null,
+      midnight: false
+    };
+
+    function saveState() {
+      localStorage.setItem('sq_hci_profiles_v1', JSON.stringify(appState.profiles));
+    }
+
+    function getActiveUser() {
+      return appState.profiles[appState.activeUserId] || appState.profiles.amina;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.14) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 3. PASSCODE PROFILE SWITCHING (On-demand only)
+    // ==========================================
+    function requestProfileSwitch(targetId) {
+      if (targetId === appState.activeUserId) return;
+      const p = appState.profiles[targetId];
+      if (!p) return;
+
+      appState.pendingSwitchId = targetId;
+      appState.pinBuffer = '';
+      document.getElementById('pin-avatar').className = `w-12 h-12 rounded-2xl mx-auto ${p.color} text-white font-bold text-lg flex items-center justify-center mb-2`;
+      document.getElementById('pin-avatar').textContent = p.name.charAt(0).toUpperCase();
+      document.getElementById('pin-modal-title').textContent = `Switch to ${p.name}`;
+      document.getElementById('pin-modal-hint').textContent = `Enter 4-digit passcode (PIN: ${p.pin})`;
+      document.getElementById('pin-error-msg').textContent = '';
+      updatePinDots();
+      document.getElementById('pin-modal').classList.remove('hidden');
+    }
+
+    function closePinModal() {
+      appState.pendingSwitchId = null;
+      appState.pinBuffer = '';
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function updatePinDots() {
+      document.querySelectorAll('.pin-dot').forEach((dot, i) => {
+        if (i < appState.pinBuffer.length) {
+          dot.classList.add('bg-terracotta', 'border-terracotta');
+        } else {
+          dot.classList.remove('bg-terracotta', 'border-terracotta');
+        }
+      });
+    }
+
+    function pressPinDigit(digit) {
+      if (!appState.pendingSwitchId || appState.pinBuffer.length >= 4) return;
+      appState.pinBuffer += digit;
+      playTone(520, 'sine', 0.06);
+      updatePinDots();
+
+      if (appState.pinBuffer.length === 4) {
+        const target = appState.profiles[appState.pendingSwitchId];
+        if (appState.pinBuffer === target.pin) {
+          playTone(720, 'triangle', 0.2);
+          appState.activeUserId = target.id;
+          closePinModal();
+          closeAdultPortalModal();
+          if (target.role === 'teacher') switchTab('teacher');
+          else if (target.role === 'parent') switchTab('parent');
+          else switchTab('home');
+          refreshAllUI();
+        } else {
+          playTone(190, 'sawtooth', 0.25);
+          const box = document.getElementById('pin-dots-box');
+          box.classList.add('animate-shake');
+          document.getElementById('pin-error-msg').textContent = 'Incorrect passcode. Try again.';
+          setTimeout(() => {
+            box.classList.remove('animate-shake');
+            appState.pinBuffer = '';
+            updatePinDots();
+          }, 450);
+        }
+      }
+    }
+
+    function clearPinDigits() {
+      appState.pinBuffer = '';
+      document.getElementById('pin-error-msg').textContent = '';
+      updatePinDots();
+    }
+
+    function backspacePinDigit() {
+      appState.pinBuffer = appState.pinBuffer.slice(0, -1);
+      updatePinDots();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('pin-modal').classList.contains('hidden')) {
+        if (/^[0-9]$/.test(e.key)) pressPinDigit(e.key);
+        if (e.key === 'Backspace') backspacePinDigit();
+        if (e.key === 'Escape') closePinModal();
+      }
+    });
+
+    // Adult Access Portal Controls
+    function openAdultPortalModal() {
+      const adults = Object.values(appState.profiles).filter(p => p.role === 'teacher' || p.role === 'parent');
+      document.getElementById('adult-accounts-list').innerHTML = adults.map(a => `
+        <button onclick="requestProfileSwitch('${a.id}')" class="w-full p-3.5 rounded-2xl border border-sand hover:border-mint bg-cream/60 flex items-center justify-between text-left transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl ${a.color} text-white font-bold flex items-center justify-center">${a.name[0]}</span>
+            <div>
+              <div class="text-sm font-bold text-navy">${a.name}</div>
+              <div class="text-xs text-slate-500">${a.subtitle}</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-mint-dark">PIN: ${a.pin} →</span>
+        </button>
+      `).join('');
+      document.getElementById('adult-portal-modal').classList.remove('hidden');
+    }
+
+    function closeAdultPortalModal() {
+      document.getElementById('adult-portal-modal').classList.add('hidden');
+    }
+
+    function exitAdultWorkspace() {
+      appState.activeUserId = 'amina';
+      switchTab('home');
+      refreshAllUI();
+    }
+
+    // Add New Learner Modal
+    function openNewStudentModal() {
+      document.getElementById('new-student-modal').classList.remove('hidden');
+    }
+    function closeNewStudentModal() {
+      document.getElementById('new-student-modal').classList.add('hidden');
+    }
+    function handleCreateStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-student-name').value.trim();
+      const subtitle = document.getElementById('new-student-sub').value.trim() || 'ASL Learner';
+      const pin = document.getElementById('new-student-pin').value.trim();
+      if (!/^[0-9]{4}$/.test(pin)) return;
+
+      const id = 'student_' + Date.now();
+      appState.profiles[id] = {
+        id, name, role: 'student', subtitle, pin,
+        color: 'bg-terracotta', stars: 0, streak: 1, hearts: 5,
+        mastered: [], mistakes: [], chests: []
+      };
+      appState.activeUserId = id;
+      saveState();
+      closeNewStudentModal();
+      refreshAllUI();
+    }
+
+    // Change Passcode Modal
+    function openChangePinModal() {
+      document.getElementById('pin-modal-username').textContent = getActiveUser().name;
+      document.getElementById('new-pin-input').value = '';
+      document.getElementById('change-pin-modal').classList.remove('hidden');
+    }
+    function closeChangePinModal() {
+      document.getElementById('change-pin-modal').classList.add('hidden');
+    }
+    function saveNewPasscode() {
+      const val = document.getElementById('new-pin-input').value.trim();
+      if (!/^[0-9]{4}$/.test(val)) {
+        alert('Please enter 4 digits (0-9).');
+        return;
+      }
+      getActiveUser().pin = val;
+      saveState();
+      closeChangePinModal();
+    }
+
+    // ==========================================
+    // 4. NAVIGATION & UTILITY MENU
+    // ==========================================
+    function toggleAccountMenu() {
+      const menu = document.getElementById('account-menu-popover');
+      const btn = document.getElementById('account-menu-btn');
+      const isHidden = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    function closeAccountMenu() {
+      document.getElementById('account-menu-popover').classList.add('hidden');
+      document.getElementById('account-menu-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = document.getElementById('account-menu-btn');
+      const menu = document.getElementById('account-menu-popover');
+      if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+        closeAccountMenu();
+      }
+    });
+
+    function toggleTheme() {
+      appState.midnight = !appState.midnight;
+      document.body.classList.toggle('midnight-mode', appState.midnight);
+      document.getElementById('menu-theme-label').textContent = appState.midnight ? 'Midnight Dark' : 'Cream Light';
+    }
+
+    function openQuickLookup() {
+      switchTab('dataset');
+      setTimeout(() => document.getElementById('ds-search').focus(), 80);
+    }
+
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      ['home', 'map', 'practice', 'progress', 'dataset', 'teacher', 'parent'].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.className = 'nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition text-slate-200 hover:text-white';
+      });
+      const activeDesktop = document.getElementById(`nav-${tab}`);
+      if (activeDesktop) {
+        activeDesktop.className = 'nav-tab focus-ring px-4 py-2 rounded-xl text-sm font-bold transition bg-terracotta text-white';
+      }
+
+      document.querySelectorAll('.mnav-tab').forEach(btn => {
+        btn.className = 'mnav-tab px-2.5 py-2 rounded-xl text-slate-300';
+      });
+      const activeMobile = document.getElementById(`mnav-${tab}`);
+      if (activeMobile) {
+        activeMobile.className = 'mnav-tab px-2.5 py-2 rounded-xl bg-terracotta text-white';
+      }
+
+      if (tab === 'home') renderHomeView();
+      if (tab === 'map') renderAdventureMap();
+      if (tab === 'practice') initPracticeArena();
+      if (tab === 'progress') renderProgressView();
+      if (tab === 'dataset') renderDatasetTable();
+      if (tab === 'teacher') renderTeacherView();
+      if (tab === 'parent') renderParentView();
+    }
+
+    function continueNextLesson() {
+      const user = getActiveUser();
+      const nextSign = SIGN_DATASET.find(s => !user.mastered.includes(s.id)) || SIGN_DATASET[0];
+      openLessonModal(nextSign.id);
+    }
+
+    function refreshAllUI() {
+      const user = getActiveUser();
+      document.getElementById('nav-avatar').textContent = user.name.charAt(0).toUpperCase();
+      document.getElementById('nav-user-name').textContent = user.name;
+      document.getElementById('menu-user-title').textContent = user.name;
+      document.getElementById('menu-user-sub').textContent = user.subtitle;
+
+      const isAdult = user.role === 'teacher' || user.role === 'parent';
+      document.getElementById('adult-mode-banner').classList.toggle('hidden', !isAdult);
+
+      if (appState.activeTab === 'home') renderHomeView();
+      if (appState.activeTab === 'map') renderAdventureMap();
+      if (appState.activeTab === 'progress') renderProgressView();
+      if (appState.activeTab === 'teacher') renderTeacherView();
+      if (appState.activeTab === 'parent') renderParentView();
+    }
+
+    // ==========================================
+    // 5. HOME VIEW RENDERER (Decluttered Cards & Compact Selectors)
+    // ==========================================
+    function renderHomeView() {
+      const user = getActiveUser();
+      document.getElementById('hero-student-name').textContent = user.name;
+
+      // Consolidated Progress Summary
+      document.getElementById('summary-mastered').textContent = `${user.mastered.length}/${SIGN_DATASET.length}`;
+      document.getElementById('summary-streak').textContent = `${user.streak} days`;
+      document.getElementById('summary-stars').textContent = user.stars;
+
+      // Compact Horizontal Student Profile Selector
+      const students = Object.values(appState.profiles).filter(p => p.role === 'student');
+      document.getElementById('home-student-pills').innerHTML = students.map(s => {
+        const isSelected = s.id === user.id;
+        return `
+          <button
+            onclick="requestProfileSwitch('${s.id}')"
+            aria-pressed="${isSelected}"
+            class="focus-ring px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-2 transition ${
+              isSelected
+                ? 'bg-navy text-white shadow-xs'
+                : 'surface-card hover:border-terracotta'
+            }"
+          >
+            <span class="w-6 h-6 rounded-lg ${s.color} text-white flex items-center justify-center text-[11px] font-extrabold">${s.name[0]}</span>
+            <span>${s.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 6 Uniform Curriculum Unit Cards (Only Unit #, Title, Sign Count, %, Progress Bar)
+      document.getElementById('home-units-grid').innerHTML = UNITS.map(u => {
+        const unitSigns = SIGN_DATASET.filter(s => s.unit === u.id);
+        const done = unitSigns.filter(s => user.mastered.includes(s.id)).length;
+        const pct = Math.round((done / unitSigns.length) * 100);
+        return `
+          <button onclick="switchTab('map')" class="surface-card focus-ring rounded-2xl p-5 text-left hover:border-terracotta hover:shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between w-full">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-terracotta/12 text-terracotta font-extrabold text-xs flex items-center justify-center shrink-0">${u.icon}</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-muted block">${u.code}</span>
+                  <h3 class="font-serif text-base font-bold leading-snug">${u.title}</h3>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold text-mint-dark">${pct}%</span>
+            </div>
+
+            <div class="w-full space-y-1.5">
+              <div class="flex justify-between text-xs text-muted font-medium">
+                <span>${unitSigns.length} ASL signs</span>
+                <span>${done} completed</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-sand/70 overflow-hidden">
+                <div class="h-full bg-mint rounded-full transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 3 Compact Sample Thumbnails in Secondary Dataset Section
+      const sampleIds = ['alpha-A', 'alpha-B', 'alpha-C'];
+      document.getElementById('home-sample-thumbs').innerHTML = sampleIds.map(id => {
+        const s = SIGN_DATASET.find(item => item.id === id);
+        return `
+          <button onclick="openLessonModal('${s.id}')" title="${s.word}" class="focus-ring rounded-xl overflow-hidden hover:opacity-90 transition">
+            ${renderKaggleImageHTML(s, 'w-11 h-11')}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 6. QUEST MAP VIEW
+    // ==========================================
+    function renderAdventureMap() {
+      const user = getActiveUser();
+
+      const alphaSigns = SIGN_DATASET.filter(s => s.unit === 1);
+      document.getElementById('alphabet-quick-strip').innerHTML = alphaSigns.map(s => {
+        const isDone = user.mastered.includes(s.id);
+        return `
+          <button onclick="openLessonModal('${s.id}')" class="focus-ring w-9 h-9 rounded-xl font-bold text-xs transition ${
+            isDone ? 'bg-mint text-white' : 'surface-subtle hover:bg-terracotta hover:text-white'
+          }">
+            ${s.shortLabel}
+          </button>
+        `;
+      }).join('');
+
+      const offsets = ['translate-x-0', '-translate-x-10', '-translate-x-16', '-translate-x-8', 'translate-x-6', 'translate-x-14', 'translate-x-8', 'translate-x-0'];
+
+      document.getElementById('adventure-map-container').innerHTML = UNITS.map(u => {
+        const unitSigns = SIGN_DATASET.filter(s => s.unit === u.id);
+        const doneCount = unitSigns.filter(s => user.mastered.includes(s.id)).length;
+        const pct = Math.round((doneCount / unitSigns.length) * 100);
+
+        const nodes = [];
+        for (let i = 0; i < unitSigns.length; i += 3) {
+          const chunk = unitSigns.slice(i, i + 3);
+          const chunkDone = chunk.every(s => user.mastered.includes(s.id));
+          const label = chunk.length > 1
+            ? `${chunk[0].shortLabel} – ${chunk[chunk.length - 1].shortLabel}`
+            : chunk[0].word;
+          nodes.push({ type: 'lesson', label, targetSignId: chunk[0].id, done: chunkDone });
+        }
+
+        const nodesHTML = nodes.map((node, idx) => {
+          const shift = offsets[idx % offsets.length];
+          const isCurrent = !node.done && idx === nodes.findIndex(n => !n.done);
+          return `
+            <div class="flex flex-col items-center ${shift} relative z-10">
+              ${isCurrent ? `<span class="mb-1.5 px-2.5 py-0.5 rounded-full bg-terracotta text-white font-bold text-[10px] uppercase tracking-wider">Next</span>` : ''}
+              <button onclick="openLessonModal('${node.targetSignId}')" class="focus-ring w-20 h-20 rounded-full ${
+                node.done
+                  ? 'bg-mint text-white'
+                  : isCurrent
+                    ? 'bg-terracotta text-white ring-4 ring-terracotta/25'
+                    : 'surface-card hover:border-terracotta'
+              } flex flex-col items-center justify-center shadow-sm transition">
+                <span class="text-xs font-extrabold">${node.done ? 'Done' : 'Start'}</span>
+                <span class="text-[11px] font-bold mt-0.5 px-1 truncate max-w-[68px]">${node.label}</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-5">
+            <div class="surface-card rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-navy text-white font-bold text-xs flex items-center justify-center">${u.icon}</span>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-muted">${u.code} • ${doneCount}/${unitSigns.length} signs</span>
+                  <h3 class="font-serif text-lg font-bold">${u.title}</h3>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold text-mint-dark">${pct}%</span>
+            </div>
+
+            <div class="relative py-4 flex flex-col items-center gap-6">
+              <div class="w-0.5 bg-sand absolute top-0 bottom-0 left-1/2 -translate-x-1/2"></div>
+              ${nodesHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 7. LESSON MODAL & WEBCAM MIRROR
+    // ==========================================
+    function openLessonModal(signId) {
+      const sign = SIGN_DATASET.find(s => s.id === signId) || SIGN_DATASET[0];
+      appState.currentModalSign = sign;
+      const unitObj = UNITS.find(u => u.id === sign.unit);
+
+      document.getElementById('modal-unit-label').textContent = `${unitObj.code} • ${unitObj.title}`;
+      document.getElementById('modal-sign-title').textContent = sign.word;
+      document.getElementById('modal-diagram-box').innerHTML = buildSignDiagramHTML(sign);
+      document.getElementById('modal-handshape').textContent = sign.handshape;
+      document.getElementById('modal-movement').textContent = `${sign.location} — ${sign.movement}`;
+      document.getElementById('modal-asl-note').textContent = sign.aslNote;
+      document.getElementById('webcam-feedback').textContent = 'Use your camera to mirror the handshape shown above.';
+      document.getElementById('webcam-feedback').className = 'text-xs text-slate-500';
+
+      document.getElementById('lesson-modal').classList.remove('hidden');
+    }
+
+    function navigateModalSign(delta) {
+      if (!appState.currentModalSign) return;
+      const idx = SIGN_DATASET.findIndex(s => s.id === appState.currentModalSign.id);
+      const nextIdx = (idx + delta + SIGN_DATASET.length) % SIGN_DATASET.length;
+      openLessonModal(SIGN_DATASET[nextIdx].id);
+    }
+
+    function closeLessonModal() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+      const video = document.getElementById('webcam-video');
+      if (video.srcObject) {
+        video.srcObject.getTracks().forEach(t => t.stop());
+        video.classList.add('hidden');
+      }
+    }
+
+    async function startWebcamMirror() {
+      const video = document.getElementById('webcam-video');
+      const fb = document.getElementById('webcam-feedback');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        video.classList.remove('hidden');
+        fb.textContent = 'Camera active. Match your handshape to the photo above.';
+        fb.className = 'text-xs font-bold text-mint-dark';
+      } catch (err) {
+        fb.textContent = 'Camera unavailable. Use Test Match or Test Retry below.';
+        fb.className = 'text-xs font-bold text-terracotta';
+      }
+    }
+
+    function simulateWebcamCheck(isMatch) {
+      const sign = appState.currentModalSign;
+      const fb = document.getElementById('webcam-feedback');
+      if (isMatch) {
+        playTone(720, 'triangle', 0.2);
+        fb.textContent = `Great match! Your handshape matches "${sign.word}".`;
+        fb.className = 'text-xs font-bold text-mint-dark';
+      } else {
+        playTone(190, 'sawtooth', 0.25);
+        fb.textContent = `Adjust handshape: ${sign.handshape}.`;
+        fb.className = 'text-xs font-bold text-coral';
+      }
+    }
+
+    function markCurrentSignMastered() {
+      const user = getActiveUser();
+      const sign = appState.currentModalSign;
+      if (!sign) return;
+      if (!user.mastered.includes(sign.id)) {
+        user.mastered.push(sign.id);
+        user.stars += 10;
+      }
+      user.mistakes = user.mistakes.filter(id => id !== sign.id);
+      playTone(800, 'triangle', 0.22);
+      saveState();
+      closeLessonModal();
+      refreshAllUI();
+    }
+
+    // ==========================================
+    // 8. PRACTICE ARENA
+    // ==========================================
+    function setPracticeMode(mode) {
+      appState.practiceMode = mode;
+      ['quiz', 'spell', 'anatomy', 'mistakes'].forEach(m => {
+        const btn = document.getElementById(`pmode-${m}`);
+        btn.className = m === mode
+          ? 'btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-bold bg-navy text-white'
+          : 'btn-primary focus-ring px-4 py-2 rounded-xl text-xs font-bold surface-subtle hover:border-terracotta';
+      });
+      nextPracticeQuestion();
+    }
+
+    function initPracticeArena() {
+      setPracticeMode(appState.practiceMode);
+    }
+
+    function refillHearts() {
+      const user = getActiveUser();
+      user.hearts = 5;
+      saveState();
+      updatePracticeHeader();
+    }
+
+    function updatePracticeHeader() {
+      const user = getActiveUser();
+      document.getElementById('mistake-count-badge').textContent = user.mistakes.length;
+      document.getElementById('practice-hearts-display').textContent = `${user.hearts}/5 Hearts`;
+      document.getElementById('quiz-combo').textContent = `${appState.quizCombo}x`;
+    }
+
+    function nextPracticeQuestion() {
+      const user = getActiveUser();
+      document.getElementById('quiz-feedback-drawer').classList.add('hidden');
+      updatePracticeHeader();
+
+      let pool = SIGN_DATASET;
+      if (appState.practiceMode === 'mistakes') {
+        const mistakeObjs = SIGN_DATASET.filter(s => user.mistakes.includes(s.id));
+        pool = mistakeObjs.length ? mistakeObjs : SIGN_DATASET.slice(0, 26);
+      }
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      appState.currentQuizSign = target;
+      const unitObj = UNITS.find(u => u.id === target.unit);
+      document.getElementById('quiz-unit-tag').textContent = `${unitObj.code} • ${unitObj.title}`;
+
+      if (appState.practiceMode === 'spell') {
+        const words = ['HELLO', 'BOOK', 'WATER', 'FAMILY', 'LEARN', 'FRIEND', 'HAPPY'];
+        const chosen = words[Math.floor(Math.random() * words.length)];
+        document.getElementById('quiz-prompt-title').textContent = 'Read the Fingerspelled Word';
+        document.getElementById('quiz-prompt-sub').textContent = 'Decode the letters from left to right.';
+        document.getElementById('quiz-visual-stage').innerHTML = `
+          <div class="flex flex-wrap justify-center gap-2">
+            ${chosen.split('').map(ch => {
+              const letterObj = SIGN_DATASET.find(s => s.id === `alpha-${ch}`);
+              return renderKaggleImageHTML(letterObj, 'w-14 h-14');
+            }).join('')}
+          </div>
+        `;
+        const distractors = words.filter(w => w !== chosen).sort(() => 0.5 - Math.random()).slice(0, 2);
+        const choices = [chosen, ...distractors].sort(() => 0.5 - Math.random());
+        document.getElementById('quiz-options-grid').innerHTML = choices.map(c => `
+          <button onclick="submitQuizAnswer('${c}', '${chosen}')" class="btn-primary focus-ring py-3.5 px-4 rounded-2xl bg-white hover:bg-cream border border-sand font-bold text-sm text-navy">
+            ${c}
+          </button>
+        `).join('');
+        return;
+      }
+
+      document.getElementById('quiz-prompt-title').textContent = appState.practiceMode === 'anatomy'
+        ? `Which sign uses: "${target.handshape}"?`
+        : 'Which ASL sign is shown?';
+      document.getElementById('quiz-prompt-sub').textContent = 'Look at the handshape and location cue, then select the matching sign.';
+
+      document.getElementById('quiz-visual-stage').innerHTML = `
+        <div class="flex flex-col items-center justify-center space-y-2.5">
+          ${renderKaggleImageHTML(target, 'w-40 h-40')}
+          <span class="text-xs font-semibold text-slate-600">Location: ${target.location}</span>
+        </div>
+      `;
+
+      const distractors = SIGN_DATASET.filter(s => s.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 2);
+      const options = [target, ...distractors].sort(() => 0.5 - Math.random());
+
+      document.getElementById('quiz-options-grid').innerHTML = options.map(opt => `
+        <button onclick="submitQuizAnswer('${opt.id}', '${target.id}')" class="btn-primary focus-ring py-3.5 px-4 rounded-2xl bg-white hover:bg-cream border border-sand font-bold text-sm text-navy">
+          ${opt.word}
+        </button>
+      `).join('');
+    }
+
+    function submitQuizAnswer(pickedId, correctId) {
+      const user = getActiveUser();
+      const drawer = document.getElementById('quiz-feedback-drawer');
+      const badge = document.getElementById('feedback-badge');
+      const headline = document.getElementById('feedback-headline');
+      const explanation = document.getElementById('feedback-explanation');
+      const target = appState.currentQuizSign;
+
+      document.querySelectorAll('#quiz-options-grid button').forEach(b => b.disabled = true);
+
+      if (pickedId === correctId) {
+        playTone(760, 'triangle', 0.2);
+        appState.quizCombo += 1;
+        user.stars += 5;
+        if (!user.mastered.includes(target.id)) user.mastered.push(target.id);
+        user.mistakes = user.mistakes.filter(id => id !== target.id);
+
+        drawer.className = 'rounded-2xl p-4 text-left border bg-mint/10 border-mint text-navy';
+        badge.className = 'inline-block text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-mint text-white';
+        badge.textContent = 'Correct (+5 Stars)';
+        headline.textContent = `That's right — ${target.word}`;
+        explanation.textContent = `${target.handshape} (${target.location}).`;
+      } else {
+        playTone(190, 'sawtooth', 0.25);
+        appState.quizCombo = 0;
+        user.hearts = Math.max(0, user.hearts - 1);
+        if (!user.mistakes.includes(target.id)) user.mistakes.push(target.id);
+
+        drawer.className = 'rounded-2xl p-4 text-left border bg-coral/10 border-coral text-navy';
+        badge.className = 'inline-block text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-coral text-white';
+        badge.textContent = 'Try Again';
+        headline.textContent = `Correct answer: ${target.word}`;
+        explanation.textContent = `${target.handshape} — ${target.movement}. Added to Review Mistakes.`;
+      }
+
+      updatePracticeHeader();
+      drawer.classList.remove('hidden');
+      saveState();
+      refreshAllUI();
+    }
+
+    // ==========================================
+    // 9. PROGRESS, DATASET, TEACHER & PARENT VIEWS
+    // ==========================================
+    function renderProgressView() {
+      const user = getActiveUser();
+      const pct = Math.round((user.mastered.length / SIGN_DATASET.length) * 100);
+      document.getElementById('prog-percent').textContent = `${pct}%`;
+      document.getElementById('prog-mastered').textContent = user.mastered.length;
+      document.getElementById('prog-stars').textContent = user.stars;
+      document.getElementById('prog-streak').textContent = user.streak;
+      document.getElementById('prog-mistakes').textContent = user.mistakes.length;
+
+      document.getElementById('progress-units-bars').innerHTML = UNITS.map(u => {
+        const uSigns = SIGN_DATASET.filter(s => s.unit === u.id);
+        const done = uSigns.filter(s => user.mastered.includes(s.id)).length;
+        const uPct = Math.round((done / uSigns.length) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span>${u.code}: ${u.title}</span>
+              <span class="text-mint-dark">${done}/${uSigns.length} (${uPct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-sand/70 overflow-hidden">
+              <div class="h-full bg-terracotta rounded-full transition-all" style="width: ${uPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateDatasetFilter() {
+      const sel = document.getElementById('ds-unit-filter');
+      sel.innerHTML = `<option value="all">All 6 Units (${SIGN_DATASET.length} Signs)</option>` +
+        UNITS.map(u => `<option value="${u.id}">${u.code}: ${u.title}</option>`).join('');
+    }
+
+    function renderDatasetTable() {
+      const q = (document.getElementById('ds-search').value || '').toLowerCase();
+      const unitFilter = document.getElementById('ds-unit-filter').value;
+      const rows = SIGN_DATASET.filter(s => {
+        const uOk = unitFilter === 'all' || String(s.unit) === unitFilter;
+        const qOk = !q || s.word.toLowerCase().includes(q) || s.handshape.toLowerCase().includes(q) || s.datasetFile.toLowerCase().includes(q);
+        return uOk && qOk;
+      });
+
+      document.getElementById('dataset-table-body').innerHTML = rows.map(s => {
+        const u = UNITS.find(unit => unit.id === s.unit);
+        return `
+          <tr class="hover:bg-cream/60">
+            <td class="py-2.5 px-3 font-bold text-terracotta whitespace-nowrap">${u.code}</td>
+            <td class="py-2.5 px-3">${renderKaggleImageHTML(s, 'w-11 h-11')}</td>
+            <td class="py-2.5 px-3 font-bold">${s.word}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px] text-mint-dark">${s.datasetFile}</td>
+            <td class="py-2.5 px-3">${s.handshape}</td>
+            <td class="py-2.5 px-3 text-right">
+              <button onclick="openLessonModal('${s.id}')" class="px-3 py-1.5 rounded-lg bg-navy text-white font-bold text-xs">View</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTeacherView() {
+      const students = Object.values(appState.profiles).filter(p => p.role === 'student');
+      const sel = document.getElementById('teacher-student-select');
+      if (sel.options.length === 0) {
+        sel.innerHTML = students.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      }
+      const student = appState.profiles[sel.value] || students[0];
+      const query = (document.getElementById('teacher-search-input').value || '').toLowerCase();
+
+      const filterBtns = [{ id: 'all', label: `All (${SIGN_DATASET.length})` }, ...UNITS.map(u => ({ id: String(u.id), label: u.code }))];
+      document.getElementById('teacher-unit-filters').innerHTML = filterBtns.map(f => `
+        <button onclick="appState.teacherUnitFilter='${f.id}'; renderTeacherView()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${appState.teacherUnitFilter === f.id ? 'bg-navy text-white' : 'surface-subtle'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      const filtered = SIGN_DATASET.filter(s => {
+        const unitMatch = appState.teacherUnitFilter === 'all' || String(s.unit) === appState.teacherUnitFilter;
+        const textMatch = !query || s.word.toLowerCase().includes(query) || s.handshape.toLowerCase().includes(query);
+        return unitMatch && textMatch;
+      });
+
+      document.getElementById('teacher-signs-grid').innerHTML = filtered.map(s => {
+        const isMastered = student.mastered.includes(s.id);
+        return `
+          <div class="surface-subtle rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${renderKaggleImageHTML(s, 'w-12 h-12 shrink-0')}
+              <div>
+                <h4 class="font-bold text-sm">${s.word}</h4>
+                <span class="text-xs font-semibold ${isMastered ? 'text-mint-dark' : 'text-muted'}">${isMastered ? 'Mastered' : 'In Progress'}</span>
+              </div>
+            </div>
+            <button onclick="openLessonModal('${s.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-sand text-navy text-xs font-bold">Open</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderParentView() {
+      const students = Object.values(appState.profiles).filter(p => p.role === 'student');
+      document.getElementById('parent-children-cards').innerHTML = students.map(s => `
+        <div class="surface-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl ${s.color} text-white font-bold flex items-center justify-center">${s.name[0]}</span>
+            <div>
+              <h4 class="font-serif text-lg font-bold">${s.name}</h4>
+              <p class="text-xs text-muted">${s.subtitle}</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center surface-subtle p-3 rounded-xl text-xs">
+            <div><strong class="block text-base text-terracotta">${s.stars}</strong>Stars</div>
+            <div><strong class="block text-base text-mint-dark">${s.mastered.length}</strong>Mastered</div>
+            <div><strong class="block text-base">${s.streak}d</strong>Streak</div>
+          </div>
+          <button onclick="sendParentKudos('${s.id}')" class="btn-primary w-full py-2.5 rounded-xl bg-mint text-white font-bold text-xs">
+            Award +15 Bonus Stars
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function sendParentKudos(studentId) {
+      const s = appState.profiles[studentId];
+      if (!s) return;
+      s.stars += 15;
+      playTone(840, 'triangle', 0.2);
+      saveState();
+      renderParentView();
+    }
+
+    function exportDatasetJSON() {
+      const enriched = SIGN_DATASET.map(s => ({ ...s, kaggleImageUrl: getKaggleImageForSign(s).primary }));
+      const blob = new Blob([JSON.stringify(enriched, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'signquest-asl-datasets.json';
+      a.click();
+    }
+
+    function exportDatasetCSV() {
+      const headers = ['id', 'unit', 'word', 'datasetFile', 'handshape', 'location', 'movement', 'aslNote', 'kaggleImageUrl'];
+      const lines = [headers.join(',')].concat(
+        SIGN_DATASET.map(s => {
+          const row = { ...s, kaggleImageUrl: getKaggleImageForSign(s).primary };
+          return headers.map(h => `"${String(row[h]).replace(/"/g, '""')}"`).join(',');
+        })
+      );
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'signquest-asl-datasets.csv';
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateDatasetFilter();
+      switchTab('home');
+      refreshAllUI();
+    });
+  </script>
+</body>
+</html>

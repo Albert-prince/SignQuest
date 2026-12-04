@@ -1,0 +1,502 @@
+{
+  "generatedAt": "2026-11-23T18:53:20.510Z",
+  "totalCurriculumSigns": 89,
+  "verifiedSignsCount": 26,
+  "missingSignsCount": 63,
+  "verifiedAssets": [
+    {
+      "id": "alpha-A",
+      "word": "Letter A",
+      "unit": 1
+    },
+    {
+      "id": "alpha-B",
+      "word": "Letter B",
+      "unit": 1
+    },
+    {
+      "id": "alpha-C",
+      "word": "Letter C",
+      "unit": 1
+    },
+    {
+      "id": "alpha-D",
+      "word": "Letter D",
+      "unit": 1
+    },
+    {
+      "id": "alpha-E",
+      "word": "Letter E",
+      "unit": 1
+    },
+    {
+      "id": "alpha-F",
+      "word": "Letter F",
+      "unit": 1
+    },
+    {
+      "id": "alpha-G",
+      "word": "Letter G",
+      "unit": 1
+    },
+    {
+      "id": "alpha-H",
+      "word": "Letter H",
+      "unit": 1
+    },
+    {
+      "id": "alpha-I",
+      "word": "Letter I",
+      "unit": 1
+    },
+    {
+      "id": "alpha-J",
+      "word": "Letter J",
+      "unit": 1
+    },
+    {
+      "id": "alpha-K",
+      "word": "Letter K",
+      "unit": 1
+    },
+    {
+      "id": "alpha-L",
+      "word": "Letter L",
+      "unit": 1
+    },
+    {
+      "id": "alpha-M",
+      "word": "Letter M",
+      "unit": 1
+    },
+    {
+      "id": "alpha-N",
+      "word": "Letter N",
+      "unit": 1
+    },
+    {
+      "id": "alpha-O",
+      "word": "Letter O",
+      "unit": 1
+    },
+    {
+      "id": "alpha-P",
+      "word": "Letter P",
+      "unit": 1
+    },
+    {
+      "id": "alpha-Q",
+      "word": "Letter Q",
+      "unit": 1
+    },
+    {
+      "id": "alpha-R",
+      "word": "Letter R",
+      "unit": 1
+    },
+    {
+      "id": "alpha-S",
+      "word": "Letter S",
+      "unit": 1
+    },
+    {
+      "id": "alpha-T",
+      "word": "Letter T",
+      "unit": 1
+    },
+    {
+      "id": "alpha-U",
+      "word": "Letter U",
+      "unit": 1
+    },
+    {
+      "id": "alpha-V",
+      "word": "Letter V",
+      "unit": 1
+    },
+    {
+      "id": "alpha-W",
+      "word": "Letter W",
+      "unit": 1
+    },
+    {
+      "id": "alpha-X",
+      "word": "Letter X",
+      "unit": 1
+    },
+    {
+      "id": "alpha-Y",
+      "word": "Letter Y",
+      "unit": 1
+    },
+    {
+      "id": "alpha-Z",
+      "word": "Letter Z",
+      "unit": 1
+    }
+  ],
+  "missingAssetsByUnit": {
+    "unit1_alphabet": {
+      "unit": 1,
+      "title": "ASL Alphabet (A-Z)",
+      "count": 0,
+      "items": []
+    },
+    "unit2_digits": {
+      "unit": 2,
+      "title": "Digits & Numbers (0-20)",
+      "count": 21,
+      "items": [
+        {
+          "id": "num-0",
+          "word": "Number 0",
+          "handshape": "O-handshape"
+        },
+        {
+          "id": "num-1",
+          "word": "Number 1",
+          "handshape": "Index finger straight up"
+        },
+        {
+          "id": "num-2",
+          "word": "Number 2",
+          "handshape": "Index & middle fingers up in V"
+        },
+        {
+          "id": "num-3",
+          "word": "Number 3",
+          "handshape": "Thumb, index & middle extended"
+        },
+        {
+          "id": "num-4",
+          "word": "Number 4",
+          "handshape": "Four fingers upright, thumb tucked"
+        },
+        {
+          "id": "num-5",
+          "word": "Number 5",
+          "handshape": "All 5 fingers spread open"
+        },
+        {
+          "id": "num-6",
+          "word": "Number 6",
+          "handshape": "Pinky tip touches thumb tip"
+        },
+        {
+          "id": "num-7",
+          "word": "Number 7",
+          "handshape": "Ring fingertip touches thumb tip"
+        },
+        {
+          "id": "num-8",
+          "word": "Number 8",
+          "handshape": "Middle fingertip touches thumb tip"
+        },
+        {
+          "id": "num-9",
+          "word": "Number 9",
+          "handshape": "Index fingertip touches thumb tip"
+        },
+        {
+          "id": "num-10",
+          "word": "Number 10",
+          "handshape": "Thumbs-up A-hand"
+        },
+        {
+          "id": "num-11",
+          "word": "Number 11",
+          "handshape": "Flick index up from fist"
+        },
+        {
+          "id": "num-12",
+          "word": "Number 12",
+          "handshape": "Flick index & middle up"
+        },
+        {
+          "id": "num-13",
+          "word": "Number 13",
+          "handshape": "Thumb, index & middle extended"
+        },
+        {
+          "id": "num-14",
+          "word": "Number 14",
+          "handshape": "Four fingers extended"
+        },
+        {
+          "id": "num-15",
+          "word": "Number 15",
+          "handshape": "Open 5-hand, thumb out"
+        },
+        {
+          "id": "num-16",
+          "word": "Number 16",
+          "handshape": "Number 6 handshape"
+        },
+        {
+          "id": "num-17",
+          "word": "Number 17",
+          "handshape": "Number 7 handshape"
+        },
+        {
+          "id": "num-18",
+          "word": "Number 18",
+          "handshape": "Number 8 handshape"
+        },
+        {
+          "id": "num-19",
+          "word": "Number 19",
+          "handshape": "Number 9 handshape"
+        },
+        {
+          "id": "num-20",
+          "word": "Number 20",
+          "handshape": "Index & thumb pinching (G-hand)"
+        }
+      ]
+    },
+    "unit3_controls": {
+      "unit": 3,
+      "title": "Fingerspelling Controls (Space/Del/Nothing)",
+      "count": 3,
+      "items": [
+        {
+          "id": "ctrl-space",
+          "word": "SPACE",
+          "handshape": "Open palm / relaxed neutral hand"
+        },
+        {
+          "id": "ctrl-del",
+          "word": "DELETE",
+          "handshape": "Pinched retracting handshape"
+        },
+        {
+          "id": "ctrl-nothing",
+          "word": "NOTHING",
+          "handshape": "Resting hands below frame"
+        }
+      ]
+    },
+    "unit4_greetings": {
+      "unit": 4,
+      "title": "Greetings & Polite Signs",
+      "count": 12,
+      "items": [
+        {
+          "id": "wlasl-4-0",
+          "word": "HELLO",
+          "handshape": "Open B-hand"
+        },
+        {
+          "id": "wlasl-4-1",
+          "word": "THANK YOU",
+          "handshape": "Flat open hand"
+        },
+        {
+          "id": "wlasl-4-2",
+          "word": "PLEASE",
+          "handshape": "Flat open hand"
+        },
+        {
+          "id": "wlasl-4-3",
+          "word": "SORRY",
+          "handshape": "Closed S-fist"
+        },
+        {
+          "id": "wlasl-4-4",
+          "word": "YES",
+          "handshape": "Closed S-fist"
+        },
+        {
+          "id": "wlasl-4-5",
+          "word": "NO",
+          "handshape": "Index, middle & thumb"
+        },
+        {
+          "id": "wlasl-4-6",
+          "word": "HELP",
+          "handshape": "A-fist on flat palm"
+        },
+        {
+          "id": "wlasl-4-7",
+          "word": "NAME",
+          "handshape": "H-handshape (two fingers)"
+        },
+        {
+          "id": "wlasl-4-8",
+          "word": "MEET",
+          "handshape": "Index fingers (D)"
+        },
+        {
+          "id": "wlasl-4-9",
+          "word": "GOOD MORNING",
+          "handshape": "Flat open hand"
+        },
+        {
+          "id": "wlasl-4-10",
+          "word": "HOW ARE YOU",
+          "handshape": "Curved B-hands"
+        },
+        {
+          "id": "wlasl-4-11",
+          "word": "UNDERSTAND",
+          "handshape": "Index finger"
+        }
+      ]
+    },
+    "unit5_family": {
+      "unit": 5,
+      "title": "Family & Identity",
+      "count": 12,
+      "items": [
+        {
+          "id": "wlasl-5-12",
+          "word": "MOTHER",
+          "handshape": "Open 5-hand spread"
+        },
+        {
+          "id": "wlasl-5-13",
+          "word": "FATHER",
+          "handshape": "Open 5-hand spread"
+        },
+        {
+          "id": "wlasl-5-14",
+          "word": "SISTER",
+          "handshape": "L-hands to level"
+        },
+        {
+          "id": "wlasl-5-15",
+          "word": "BROTHER",
+          "handshape": "L-hands to level"
+        },
+        {
+          "id": "wlasl-5-16",
+          "word": "FAMILY",
+          "handshape": "Both F-hands"
+        },
+        {
+          "id": "wlasl-5-17",
+          "word": "FRIEND",
+          "handshape": "Hooked index fingers (X)"
+        },
+        {
+          "id": "wlasl-5-18",
+          "word": "BABY",
+          "handshape": "Cradled forearms"
+        },
+        {
+          "id": "wlasl-5-19",
+          "word": "BOY",
+          "handshape": "Flat C grasp"
+        },
+        {
+          "id": "wlasl-5-20",
+          "word": "GIRL",
+          "handshape": "Closed A-hand with thumb"
+        },
+        {
+          "id": "wlasl-5-21",
+          "word": "TEACHER",
+          "handshape": "Flattened O-hands + agent"
+        },
+        {
+          "id": "wlasl-5-22",
+          "word": "STUDENT",
+          "handshape": "Flat palm to forehead"
+        },
+        {
+          "id": "wlasl-5-23",
+          "word": "PERSON",
+          "handshape": "Both P-hands"
+        }
+      ]
+    },
+    "unit6_actions": {
+      "unit": 6,
+      "title": "Daily Actions & Objects",
+      "count": 15,
+      "items": [
+        {
+          "id": "wlasl-6-24",
+          "word": "BOOK",
+          "handshape": "Flat palms together"
+        },
+        {
+          "id": "wlasl-6-25",
+          "word": "DRINK",
+          "handshape": "C-handshape"
+        },
+        {
+          "id": "wlasl-6-26",
+          "word": "EAT",
+          "handshape": "Flattened O-hand"
+        },
+        {
+          "id": "wlasl-6-27",
+          "word": "WATER",
+          "handshape": "W-handshape (3 fingers)"
+        },
+        {
+          "id": "wlasl-6-28",
+          "word": "SCHOOL",
+          "handshape": "Flat open palms"
+        },
+        {
+          "id": "wlasl-6-29",
+          "word": "COMPUTER",
+          "handshape": "C-handshape"
+        },
+        {
+          "id": "wlasl-6-30",
+          "word": "GO",
+          "handshape": "Both index fingers (D)"
+        },
+        {
+          "id": "wlasl-6-31",
+          "word": "CHAIR",
+          "handshape": "Bent U-hands"
+        },
+        {
+          "id": "wlasl-6-32",
+          "word": "HAPPY",
+          "handshape": "Flat open hands"
+        },
+        {
+          "id": "wlasl-6-33",
+          "word": "LOVE",
+          "handshape": "Crossed fists (S-hands)"
+        },
+        {
+          "id": "wlasl-6-34",
+          "word": "PLAY",
+          "handshape": "Y-hands (thumb & pinky)"
+        },
+        {
+          "id": "wlasl-6-35",
+          "word": "WORK",
+          "handshape": "Both S-fists"
+        },
+        {
+          "id": "wlasl-6-36",
+          "word": "HOME",
+          "handshape": "Flattened O-hand"
+        },
+        {
+          "id": "wlasl-6-37",
+          "word": "TIME",
+          "handshape": "Index finger (D)"
+        },
+        {
+          "id": "wlasl-6-38",
+          "word": "LEARN",
+          "handshape": "Open hand closing to O"
+        }
+      ]
+    }
+  },
+  "recommendedNextSteps": [
+    "Extract authentic still frames from team video recording sessions (1 recording session produces both video clips and stills).",
+    "Drop hand-drawn or photographed sign images into /assets/reference_incoming/.",
+    "Run 'deno run --allow-read --allow-write SignQuest/scratch/ingest_incoming.ts' to auto-register them.",
+    "Perform human verification review with fluent ASL signers or Deaf educators before public launch."
+  ]
+}

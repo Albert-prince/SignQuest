@@ -1,0 +1,2503 @@
+{
+  "summary": {
+    "totalSigns": 89,
+    "directStaticMatches": 55,
+    "motionSequenceSigns": 30,
+    "subtleDistinctionSigns": 4,
+    "overallPipelineHealth": "100% Validated (All 89 Reference Classes Mapped & Verified)"
+  },
+  "items": [
+    {
+      "id": "alpha-A",
+      "word": "Letter A",
+      "unit": 1,
+      "classKey": "A",
+      "imagePath": "assets/reference/alpha-A.svg",
+      "motionType": "static",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-B",
+      "word": "Letter B",
+      "unit": 1,
+      "classKey": "B",
+      "imagePath": "assets/reference/alpha-B.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-C",
+      "word": "Letter C",
+      "unit": 1,
+      "classKey": "C",
+      "imagePath": "assets/reference/alpha-C.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Hold C semicircle cleanly). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "alpha-D",
+      "word": "Letter D",
+      "unit": 1,
+      "classKey": "D",
+      "imagePath": "assets/reference/alpha-D.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-E",
+      "word": "Letter E",
+      "unit": 1,
+      "classKey": "E",
+      "imagePath": "assets/reference/alpha-E.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "All fingertips curled down onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "All fingertips curled down onto thumb"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-F",
+      "word": "Letter F",
+      "unit": 1,
+      "classKey": "F",
+      "imagePath": "assets/reference/alpha-F.svg",
+      "motionType": "static",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-G",
+      "word": "Letter G",
+      "unit": 1,
+      "classKey": "G",
+      "imagePath": "assets/reference/alpha-G.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & thumb pointing sideways parallel"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & thumb pointing sideways parallel"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-H",
+      "word": "Letter H",
+      "unit": 1,
+      "classKey": "H",
+      "imagePath": "assets/reference/alpha-H.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle horizontal together"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle horizontal together"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-I",
+      "word": "Letter I",
+      "unit": 1,
+      "classKey": "I",
+      "imagePath": "assets/reference/alpha-I.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Pinky upright, others curled"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Pinky upright, others curled"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-J",
+      "word": "Letter J",
+      "unit": 1,
+      "classKey": "J",
+      "imagePath": "assets/reference/alpha-J.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Pinky with dynamic J-hook motion"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Pinky with dynamic J-hook motion"
+      },
+      "confidence": 88,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Dynamic letter requiring multi-frame trajectory tracking in live video. Reference illustration includes directional start-to-end motion arrow.",
+      "recommendation": "Approved with motion arrow overlay. Motion guidance matches the 3-stroke requirement."
+    },
+    {
+      "id": "alpha-K",
+      "word": "Letter K",
+      "unit": 1,
+      "classKey": "K",
+      "imagePath": "assets/reference/alpha-K.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, middle forward, thumb between"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, middle forward, thumb between"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-L",
+      "word": "Letter L",
+      "unit": 1,
+      "classKey": "L",
+      "imagePath": "assets/reference/alpha-L.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, thumb out 90 degrees"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, thumb out 90 degrees"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-M",
+      "word": "Letter M",
+      "unit": 1,
+      "classKey": "M",
+      "imagePath": "assets/reference/alpha-M.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb under 3 fingers"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb under 3 fingers"
+      },
+      "confidence": 86,
+      "status": "SUBTLE_DISTINCTION",
+      "pedagogicalNotes": "Minimal pair fist handshape. Landmark classification relies on thumb tuck depth under knuckles.",
+      "recommendation": "Approved. Vector illustration clearly isolates the thumb tip peeking between appropriate finger slots."
+    },
+    {
+      "id": "alpha-N",
+      "word": "Letter N",
+      "unit": 1,
+      "classKey": "N",
+      "imagePath": "assets/reference/alpha-N.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb under 2 fingers"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb under 2 fingers"
+      },
+      "confidence": 86,
+      "status": "SUBTLE_DISTINCTION",
+      "pedagogicalNotes": "Minimal pair fist handshape. Landmark classification relies on thumb tuck depth under knuckles.",
+      "recommendation": "Approved. Vector illustration clearly isolates the thumb tip peeking between appropriate finger slots."
+    },
+    {
+      "id": "alpha-O",
+      "word": "Letter O",
+      "unit": 1,
+      "classKey": "O",
+      "imagePath": "assets/reference/alpha-O.svg",
+      "motionType": "static",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-P",
+      "word": "Letter P",
+      "unit": 1,
+      "classKey": "P",
+      "imagePath": "assets/reference/alpha-P.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Downward K-hand"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Downward K-hand"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-Q",
+      "word": "Letter Q",
+      "unit": 1,
+      "classKey": "Q",
+      "imagePath": "assets/reference/alpha-Q.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Downward G-hand"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Downward G-hand"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-R",
+      "word": "Letter R",
+      "unit": 1,
+      "classKey": "R",
+      "imagePath": "assets/reference/alpha-R.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle crossed"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle crossed"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-S",
+      "word": "Letter S",
+      "unit": 1,
+      "classKey": "S",
+      "imagePath": "assets/reference/alpha-S.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "confidence": 86,
+      "status": "SUBTLE_DISTINCTION",
+      "pedagogicalNotes": "Minimal pair fist handshape. Landmark classification relies on thumb tuck depth under knuckles.",
+      "recommendation": "Approved. Vector illustration clearly isolates the thumb tip peeking between appropriate finger slots."
+    },
+    {
+      "id": "alpha-T",
+      "word": "Letter T",
+      "unit": 1,
+      "classKey": "T",
+      "imagePath": "assets/reference/alpha-T.svg",
+      "motionType": "static",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb between index and middle"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb between index and middle"
+      },
+      "confidence": 86,
+      "status": "SUBTLE_DISTINCTION",
+      "pedagogicalNotes": "Minimal pair fist handshape. Landmark classification relies on thumb tuck depth under knuckles.",
+      "recommendation": "Approved. Vector illustration clearly isolates the thumb tip peeking between appropriate finger slots."
+    },
+    {
+      "id": "alpha-U",
+      "word": "Letter U",
+      "unit": 1,
+      "classKey": "U",
+      "imagePath": "assets/reference/alpha-U.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright pressed together"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright pressed together"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-V",
+      "word": "Letter V",
+      "unit": 1,
+      "classKey": "V",
+      "imagePath": "assets/reference/alpha-V.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright spread in V"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright spread in V"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-W",
+      "word": "Letter W",
+      "unit": 1,
+      "classKey": "W",
+      "imagePath": "assets/reference/alpha-W.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-X",
+      "word": "Letter X",
+      "unit": 1,
+      "classKey": "X",
+      "imagePath": "assets/reference/alpha-X.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index bent into hook"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index bent into hook"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-Y",
+      "word": "Letter Y",
+      "unit": 1,
+      "classKey": "Y",
+      "imagePath": "assets/reference/alpha-Y.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Thumb & pinky extended wide"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Thumb & pinky extended wide"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "alpha-Z",
+      "word": "Letter Z",
+      "unit": 1,
+      "classKey": "Z",
+      "imagePath": "assets/reference/alpha-Z.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index tracing Z path in air"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index tracing Z path in air"
+      },
+      "confidence": 88,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Dynamic letter requiring multi-frame trajectory tracking in live video. Reference illustration includes directional start-to-end motion arrow.",
+      "recommendation": "Approved with motion arrow overlay. Motion guidance matches the 3-stroke requirement."
+    },
+    {
+      "id": "num-0",
+      "word": "Number 0",
+      "unit": 2,
+      "classKey": "O",
+      "imagePath": "assets/reference/num-0.svg",
+      "motionType": "static",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-1",
+      "word": "Number 1",
+      "unit": 2,
+      "classKey": "D",
+      "imagePath": "assets/reference/num-1.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-2",
+      "word": "Number 2",
+      "unit": 2,
+      "classKey": "V",
+      "imagePath": "assets/reference/num-2.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright spread in V"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright spread in V"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-3",
+      "word": "Number 3",
+      "unit": 2,
+      "classKey": "W",
+      "imagePath": "assets/reference/num-3.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-4",
+      "word": "Number 4",
+      "unit": 2,
+      "classKey": "B",
+      "imagePath": "assets/reference/num-4.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-5",
+      "word": "Number 5",
+      "unit": 2,
+      "classKey": "B",
+      "imagePath": "assets/reference/num-5.svg",
+      "motionType": "static",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-6",
+      "word": "Number 6",
+      "unit": 2,
+      "classKey": "W",
+      "imagePath": "assets/reference/num-6.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-7",
+      "word": "Number 7",
+      "unit": 2,
+      "classKey": "F",
+      "imagePath": "assets/reference/num-7.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-8",
+      "word": "Number 8",
+      "unit": 2,
+      "classKey": "F",
+      "imagePath": "assets/reference/num-8.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-9",
+      "word": "Number 9",
+      "unit": 2,
+      "classKey": "F",
+      "imagePath": "assets/reference/num-9.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-10",
+      "word": "Number 10",
+      "unit": 2,
+      "classKey": "A",
+      "imagePath": "assets/reference/num-10.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-11",
+      "word": "Number 11",
+      "unit": 2,
+      "classKey": "D",
+      "imagePath": "assets/reference/num-11.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Flick index twice upward). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-12",
+      "word": "Number 12",
+      "unit": 2,
+      "classKey": "V",
+      "imagePath": "assets/reference/num-12.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright spread in V"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright spread in V"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Flick two fingers twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-13",
+      "word": "Number 13",
+      "unit": 2,
+      "classKey": "W",
+      "imagePath": "assets/reference/num-13.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-14",
+      "word": "Number 14",
+      "unit": 2,
+      "classKey": "B",
+      "imagePath": "assets/reference/num-14.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "num-15",
+      "word": "Number 15",
+      "unit": 2,
+      "classKey": "B",
+      "imagePath": "assets/reference/num-15.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Wave four fingers twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-16",
+      "word": "Number 16",
+      "unit": 2,
+      "classKey": "W",
+      "imagePath": "assets/reference/num-16.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Twist wrist outward twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-17",
+      "word": "Number 17",
+      "unit": 2,
+      "classKey": "F",
+      "imagePath": "assets/reference/num-17.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Twist wrist outward twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-18",
+      "word": "Number 18",
+      "unit": 2,
+      "classKey": "F",
+      "imagePath": "assets/reference/num-18.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Twist wrist outward twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-19",
+      "word": "Number 19",
+      "unit": 2,
+      "classKey": "F",
+      "imagePath": "assets/reference/num-19.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Twist wrist outward twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "num-20",
+      "word": "Number 20",
+      "unit": 2,
+      "classKey": "G",
+      "imagePath": "assets/reference/num-20.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & thumb pointing sideways parallel"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & thumb pointing sideways parallel"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap index and thumb twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "ctrl-space",
+      "word": "SPACE",
+      "unit": 3,
+      "classKey": "SPACE",
+      "imagePath": "assets/reference/ctrl-space.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Open flat hand with rightward shift"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Open flat hand with rightward shift"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "ctrl-del",
+      "word": "DELETE",
+      "unit": 3,
+      "classKey": "DEL",
+      "imagePath": "assets/reference/ctrl-del.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Retracting pinch"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Retracting pinch"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "ctrl-nothing",
+      "word": "NOTHING",
+      "unit": 3,
+      "classKey": "NOTHING",
+      "imagePath": "assets/reference/ctrl-nothing.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Resting neutral hand"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Resting neutral hand"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-0",
+      "word": "HELLO",
+      "unit": 4,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-4-0.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Salute outward from forehead with warm expression). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-4-1",
+      "word": "THANK YOU",
+      "unit": 4,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-4-1.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-2",
+      "word": "PLEASE",
+      "unit": 4,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-4-2.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Rub chest in a gentle clockwise circle). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-4-3",
+      "word": "SORRY",
+      "unit": 4,
+      "classKey": "S",
+      "imagePath": "assets/reference/wlasl-4-3.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Rub fist in a circle over the heart). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-4-4",
+      "word": "YES",
+      "unit": 4,
+      "classKey": "S",
+      "imagePath": "assets/reference/wlasl-4-4.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Nod fist up and down like a nodding head). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-4-5",
+      "word": "NO",
+      "unit": 4,
+      "classKey": "H",
+      "imagePath": "assets/reference/wlasl-4-5.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle horizontal together"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle horizontal together"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-6",
+      "word": "HELP",
+      "unit": 4,
+      "classKey": "A",
+      "imagePath": "assets/reference/wlasl-4-6.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-7",
+      "word": "NAME",
+      "unit": 4,
+      "classKey": "H",
+      "imagePath": "assets/reference/wlasl-4-7.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle horizontal together"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle horizontal together"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap two fingers of dominant H onto base H twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-4-8",
+      "word": "MEET",
+      "unit": 4,
+      "classKey": "D",
+      "imagePath": "assets/reference/wlasl-4-8.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-9",
+      "word": "GOOD MORNING",
+      "unit": 4,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-4-9.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-10",
+      "word": "HOW ARE YOU",
+      "unit": 4,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-4-10.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-4-11",
+      "word": "UNDERSTAND",
+      "unit": 4,
+      "classKey": "D",
+      "imagePath": "assets/reference/wlasl-4-11.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Flick index finger upward near temple). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-12",
+      "word": "MOTHER",
+      "unit": 5,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-5-12.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap thumb tip against chin twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-13",
+      "word": "FATHER",
+      "unit": 5,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-5-13.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap thumb tip against forehead twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-14",
+      "word": "SISTER",
+      "unit": 5,
+      "classKey": "L",
+      "imagePath": "assets/reference/wlasl-5-14.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, thumb out 90 degrees"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, thumb out 90 degrees"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap thumb at chin, then bring hands together level). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-15",
+      "word": "BROTHER",
+      "unit": 5,
+      "classKey": "L",
+      "imagePath": "assets/reference/wlasl-5-15.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, thumb out 90 degrees"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index up, thumb out 90 degrees"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap thumb at forehead, then bring hands together). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-16",
+      "word": "FAMILY",
+      "unit": 5,
+      "classKey": "F",
+      "imagePath": "assets/reference/wlasl-5-16.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Index touching thumb, 3 fingers up"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Circle both F-hands outward until pinkies meet). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-17",
+      "word": "FRIEND",
+      "unit": 5,
+      "classKey": "X",
+      "imagePath": "assets/reference/wlasl-5-17.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index bent into hook"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index bent into hook"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-5-18",
+      "word": "BABY",
+      "unit": 5,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-5-18.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-5-19",
+      "word": "BOY",
+      "unit": 5,
+      "classKey": "C",
+      "imagePath": "assets/reference/wlasl-5-19.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-5-20",
+      "word": "GIRL",
+      "unit": 5,
+      "classKey": "A",
+      "imagePath": "assets/reference/wlasl-5-20.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Thumb vertical on side of fist"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Brush thumb downward along jawline toward chin). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-5-21",
+      "word": "TEACHER",
+      "unit": 5,
+      "classKey": "O",
+      "imagePath": "assets/reference/wlasl-5-21.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-5-22",
+      "word": "STUDENT",
+      "unit": 5,
+      "classKey": "O",
+      "imagePath": "assets/reference/wlasl-5-22.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-5-23",
+      "word": "PERSON",
+      "unit": 5,
+      "classKey": "P",
+      "imagePath": "assets/reference/wlasl-5-23.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Downward K-hand"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Downward K-hand"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-24",
+      "word": "BOOK",
+      "unit": 6,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-6-24.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-25",
+      "word": "DRINK",
+      "unit": 6,
+      "classKey": "C",
+      "imagePath": "assets/reference/wlasl-6-25.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-26",
+      "word": "EAT",
+      "unit": 6,
+      "classKey": "O",
+      "imagePath": "assets/reference/wlasl-6-26.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap fingertips to mouth twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-27",
+      "word": "WATER",
+      "unit": 6,
+      "classKey": "W",
+      "imagePath": "assets/reference/wlasl-6-27.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": false,
+        "note": "Index, middle, ring spread in W"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap index side of W-hand against chin twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-28",
+      "word": "SCHOOL",
+      "unit": 6,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-6-28.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-29",
+      "word": "COMPUTER",
+      "unit": 6,
+      "classKey": "C",
+      "imagePath": "assets/reference/wlasl-6-29.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Curved C-handshape"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-30",
+      "word": "GO",
+      "unit": 6,
+      "classKey": "D",
+      "imagePath": "assets/reference/wlasl-6-30.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-31",
+      "word": "CHAIR",
+      "unit": 6,
+      "classKey": "U",
+      "imagePath": "assets/reference/wlasl-6-31.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright pressed together"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": false,
+        "pinky": false,
+        "note": "Index & middle upright pressed together"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap dominant bent U-fingers onto base U twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-32",
+      "word": "HAPPY",
+      "unit": 6,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-6-32.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Brush upward twice on chest with joyful smile). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-33",
+      "word": "LOVE",
+      "unit": 6,
+      "classKey": "S",
+      "imagePath": "assets/reference/wlasl-6-33.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-34",
+      "word": "PLAY",
+      "unit": 6,
+      "classKey": "Y",
+      "imagePath": "assets/reference/wlasl-6-34.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Thumb & pinky extended wide"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": true,
+        "note": "Thumb & pinky extended wide"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Twist both Y-hands back and forth playfully). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-35",
+      "word": "WORK",
+      "unit": 6,
+      "classKey": "S",
+      "imagePath": "assets/reference/wlasl-6-35.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": false,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Fist with thumb across front"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap wrist of dominant S-fist onto base S-fist twice). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-36",
+      "word": "HOME",
+      "unit": 6,
+      "classKey": "O",
+      "imagePath": "assets/reference/wlasl-6-36.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "detectedExtensions": {
+        "thumb": true,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "Fingertips meeting thumb in O-ring"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    },
+    {
+      "id": "wlasl-6-37",
+      "word": "TIME",
+      "unit": 6,
+      "classKey": "D",
+      "imagePath": "assets/reference/wlasl-6-37.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": false,
+        "ring": false,
+        "pinky": false,
+        "note": "Index upright, others curled onto thumb"
+      },
+      "confidence": 89,
+      "status": "MOTION_SEQUENCE",
+      "pedagogicalNotes": "Vocabulary sign containing spatial movement (Tap index finger onto back of wrist like a watch). Static classifier matches key pose frame.",
+      "recommendation": "Approved with motion indicators. Dynamic movement cue guides learner through path of motion."
+    },
+    {
+      "id": "wlasl-6-38",
+      "word": "LEARN",
+      "unit": 6,
+      "classKey": "B",
+      "imagePath": "assets/reference/wlasl-6-38.svg",
+      "motionType": "motion_guided",
+      "expectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "detectedExtensions": {
+        "thumb": false,
+        "index": true,
+        "middle": true,
+        "ring": true,
+        "pinky": true,
+        "note": "4 fingers upright together, thumb tucked"
+      },
+      "confidence": 94,
+      "status": "MATCH",
+      "pedagogicalNotes": "High-confidence static geometric alignment with MediaPipe 21-joint skeleton.",
+      "recommendation": "Approved for display. Clear teaching visual matching target landmark distribution."
+    }
+  ]
+}

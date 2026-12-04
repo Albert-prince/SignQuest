@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ASL hand sign illustration for Letter F">
+  <defs>
+    <!-- Arrowhead marker for motion cues -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <!-- Card Drop Shadow Filter -->
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="480" height="480" rx="24" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" filter="url(#card-shadow)"/>
+
+  <!-- Top Header Bar -->
+  <g id="header-bar">
+    <!-- Unit Pill Badge -->
+    <rect x="36" y="36" width="100" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="86" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#2563EB" text-anchor="middle" letter-spacing="0.5">Unit 01</text>
+
+    <!-- Sign Title -->
+    <text x="36" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#0F172A">Letter F</text>
+
+    <!-- Viewpoint Tag -->
+    <text x="476" y="53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#64748B" text-anchor="end">Learner POV • Palm facing viewer (Mirror)</text>
+  </g>
+
+  <!-- Central Stage & Hand Pose -->
+  
+    <!-- Central Neutral Stage Circle -->
+    <circle cx="256" cy="270" r="145" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+    
+    <!-- Rendered Hand Structure -->
+    <g id="hand-mesh">
+      
+    <!-- Wrist -->
+    <path d="M 216 430 L 210 490 L 302 490 L 296 430 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 220 430 L 216 486 L 296 486 L 292 430 Z" fill="#FCD34D"/>
+    <!-- Palm Base -->
+    <path d="M 200 340 C 190 380, 206 434, 256 436 C 306 434, 322 380, 312 340 C 314 290, 198 290, 200 340 Z" fill="#FCD34D" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 220 360 Q 256 385 292 360" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 228 382 Q 256 398 284 382" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round"/>
+  
+      
+        <!-- Upright Middle, Ring, Pinky spread -->
+        <rect x="240" y="150" width="23" height="150" rx="11.5" fill="#FCD34D" stroke="#1E293B" stroke-width="2.5"/>
+        <rect x="268" y="160" width="23" height="140" rx="11.5" fill="#FCD34D" stroke="#1E293B" stroke-width="2.5"/>
+        <rect x="295" y="180" width="21" height="120" rx="10.5" fill="#FCD34D" stroke="#1E293B" stroke-width="2.5"/>
+        <!-- Circle of index & thumb in front -->
+        <circle cx="215" cy="275" r="28" fill="#F1F5F9" stroke="#1E293B" stroke-width="2.5"/>
+        <path d="M 195 330 C 180 290, 205 250, 230 260 C 245 266, 235 295, 215 295 Z" fill="#FCD34D" stroke="#1E293B" stroke-width="2"/>
+        <path d="M 215 250 C 230 250, 240 270, 230 285 C 220 300, 200 290, 205 270 Z" fill="#FCD34D" stroke="#1E293B" stroke-width="2"/>
+      
+    </g>
+
+    <!-- Motion Overlays -->
+    
+  
+
+  <!-- Bottom Guidance Strip -->
+  <g id="footer-bar">
+    <rect x="36" y="430" width="440" height="46" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="48" y="449" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Handshape: <tspan font-weight="500" fill="#64748B">Index tip and thumb form an OK circle; other 3 finge...</tspan></text>
+    <text x="48" y="465" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#2563EB">Movement: <tspan font-weight="500" fill="#64748B">Hold steady</tspan></text>
+  </g>
+</svg>

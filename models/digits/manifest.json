@@ -1,0 +1,33 @@
+{
+  "name": "SignQuest ASL Digits Classifier",
+  "version": "1.0.0",
+  "modelFile": "digits_mlp_v1.json",
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "signIds": [
+    "num-0",
+    "num-1",
+    "num-2",
+    "num-3",
+    "num-4",
+    "num-5",
+    "num-6",
+    "num-7",
+    "num-8",
+    "num-9"
+  ],
+  "featureCount": 77,
+  "weightsSizeBytes": 44165,
+  "signerCvAccuracyPct": 99.9,
+  "testSplitAccuracyPct": 97.7
+}

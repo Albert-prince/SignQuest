@@ -1,0 +1,7 @@
+# Local offline ML vendor binaries (re-downloadable via ml/digits/download_mediapipe.ts)
+ml/digits/vendor/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp

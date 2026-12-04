@@ -1,0 +1,6 @@
+/app                /app.html                200
+/app/               /app.html                200
+/signin             /index.html              200
+/signin/            /index.html              200
+/reference_gallery  /reference_gallery.html  200
+/reference_gallery/ /reference_gallery.html  200
